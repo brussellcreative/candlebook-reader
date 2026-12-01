@@ -1,0 +1,18 @@
+/* © 2026 William Russell. All rights reserved. Kit component: see LICENSES/KIT-LICENSE.txt
+   Candlebook look for the inner pages (guides, PDFs, take-home, Ask). The home page carries its own. */
+html:root{ --bg:#F4F1EA; --card:#FFFFFF; --ink:#14202B; --quiet:#56606A; --line:#E2DDD2; --accent:#C2410C; }
+@media (prefers-color-scheme: dark){ html:root{ --bg:#0F1820; --card:#1A2732; --ink:#F4F1EA; --quiet:#A9B2BA; --line:#2A3A47; --accent:#FB923C; } }
+html body{ font-family:"Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important; font-size:18px !important; line-height:1.6 !important; background:var(--bg) !important; color:var(--ink) !important; padding-top:0 !important; }
+html body a{ color:var(--accent); }
+html body h1{ font-size:1.7em; line-height:1.2; letter-spacing:-.01em; }
+html body h2{ color:var(--ink); }
+html body .warn, html body .box{ border-left-color:#F97316 !important; background:rgba(249,115,22,.10) !important; border-radius:0 10px 10px 0; }
+html body button:not(.secondary):not(.examples button){ background:#F97316; color:#14202B; }
+html body table th, html body table td{ border-color:var(--line) !important; }
+.cb-bar{ position:sticky; top:0; z-index:50; display:flex; align-items:center; gap:12px; background:#14202B; color:#F4F1EA; padding:10px 16px; margin:0 -16px 18px; font-size:16px; }
+.cb-bar a{ color:#F4F1EA !important; text-decoration:none; display:flex; align-items:center; gap:8px; }
+.cb-bar b{ font-size:1.1em; }
+.cb-bar .sp{ flex:1; }
+.cb-bar .home{ background:#F97316; color:#14202B !important; font-weight:700; padding:6px 14px; border-radius:10px; }
+body > p.noprint:first-of-type{ display:none; }  /* old "Home" text link: the bar replaces it */
+@media print{ .cb-bar{ display:none !important; } html body{ background:#fff !important; color:#000 !important; font-size:12pt !important; } }

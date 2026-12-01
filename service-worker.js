@@ -122,6 +122,22 @@ self.skipWaiting();
  * The list of files that the app needs in order to run entirely from offline code
  */
 const precacheFiles = [
+    'www/js/candlebook-home.js', // Candlebook
+    'www/css/candlebook-reader.css', // Candlebook
+    'www/img/icons/candlebook.svg', // Candlebook
+    'www/candlebook/candlebook.css', // Candlebook
+    'www/candlebook/guides/car-wont-start.html', // Candlebook
+    'www/candlebook/guides/earthquake.html', // Candlebook
+    'www/candlebook/guides/family-plan.html', // Candlebook
+    'www/candlebook/guides/flood.html', // Candlebook
+    'www/candlebook/guides/heat-and-smoke.html', // Candlebook
+    'www/candlebook/guides/index.html', // Candlebook
+    'www/candlebook/guides/pets.html', // Candlebook
+    'www/candlebook/guides/power-outage.html', // Candlebook
+    'www/candlebook/guides/someone-hurt.html', // Candlebook
+    'www/candlebook/guides/water.html', // Candlebook
+    'www/candlebook/guides/wildfire-evacuation.html', // Candlebook
+    'www/candlebook/guides/winter-storm.html', // Candlebook
     '.', // This caches the redirect to www/index.html, in case a user launches the app from its root directory
     'manifest.json',
     'replayWorker.js',
