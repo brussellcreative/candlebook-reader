@@ -1,0 +1,70 @@
+{
+  "dir": "ltr",
+  "lang": "en-US",
+  "name": "Candlebook Reader",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "browser"
+  ],
+  "edge_side_panel": {
+    "preferred_width": 496
+  },
+  "categories": [
+    "reference",
+    "books",
+    "education"
+  ],
+  "start_url": ".",
+  "short_name": "Candlebook",
+  "theme_color": "#14202B",
+  "description": "Candlebook Reader opens the Candlebook offline library (Wikipedia, how-to guides and more) from your drive, with no internet. Based on Kiwix JS.",
+  "background_color": "#14202B",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "www/img/icons/kiwix-48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "www/img/icons/kiwix-64.ico",
+      "sizes": "64x64",
+      "type": "image/ico"
+    },
+    {
+      "src": "www/img/icons/kiwix-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "www/img/icons/kiwix-256.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "www/img/icons/kiwix-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "www/index.html",
+      "accept": {
+        "application/org.kiwix.desktop.x-zim": [
+          ".zim"
+        ]
+      },
+      "icons": [
+        {
+          "src": "www/img/icons/kiwix-256.png",
+          "sizes": "256x256",
+          "type": "image/png"
+        }
+      ],
+      "launch_type": "single-client"
+    }
+  ]
+}

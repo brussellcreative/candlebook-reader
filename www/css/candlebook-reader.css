@@ -1,0 +1,5 @@
+/* Candlebook Reader theme (GPL-3.0, part of the Candlebook fork of Kiwix JS PWA) */
+.navbar, nav.navbar, #top, .navbar-default, .bg-light.navbar { background-color:#14202B !important; }
+.navbar a, .navbar .nav-link, .navbar-brand { color:#F4F1EA !important; }
+.btn-primary, .btn-primary:hover { background-color:#F97316 !important; border-color:#F97316 !important; color:#14202B !important; }
+a { color:#C2410C; }
