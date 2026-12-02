@@ -71,14 +71,17 @@ var LZ;
  * @param {callbackZIMArchive} callbackReady The function to call when the archive is ready to use
  * @param {callbackZIMArchive} callbackError The function to call when an error occurs
  */
-function ZIMArchive (storage, path, callbackReady, callbackError) {
+function ZIMArchive (storage, path, callbackReady, callbackError, searchOnly) {
     var that = this;
     that.file = null;
+    // Candlebook: a search-only archive is opened just to search its title index (all-books search). It must not stop
+    // or replace the libzim worker of the archive being read, nor change the app-wide search provider or ZIM type
+    that.searchOnly = searchOnly === true;
     // Whether this archive is to be read with libzim. We read the user's choice here, including a choice the app has turned off
     // temporarily for the previous archive (see handleUnsupportedReplayWorker in app.js), without changing params.useLibzim:
     // that still routes requests for the previous archive until archiveReadyCallback restores it, so it must not be switched
     // back on before this archive has loaded. Reading it once also keeps the two whenZimReady calls below consistent.
-    var useLibzim = params.useLibzim || appstate.libzimSuspended;
+    var useLibzim = !that.searchOnly && (params.useLibzim || appstate.libzimSuspended);
     var whenZimReady = function () {
         // Add time-critical metadata from the M/ namespace that you need early access to here
         // Note that adding metadata here delays the reporting of the ZIM archive as ready
@@ -119,11 +122,13 @@ function ZIMArchive (storage, path, callbackReady, callbackError) {
     var createZimfile = function (fileArray) {
         return zimfile.fromFileArray(fileArray).then(function (file) {
             that.file = file;
-            // Stop the previous libzim worker, which would otherwise live on (with its memory) until the app closes
-            if (LZ) LZ.terminate();
-            LZ = null;
-            // Set a global parameter to report the search provider type
-            params.searchProvider = 'title';
+            if (!that.searchOnly) {
+                // Stop the previous libzim worker, which would otherwise live on (with its memory) until the app closes
+                if (LZ) LZ.terminate();
+                LZ = null;
+                // Set a global parameter to report the search provider type
+                params.searchProvider = 'title';
+            }
             // File has been created, but we need to add any Listings which extend the archive metadata
             return that.file.setListings([
                 // Provide here any Listings for which we need to extract metadata as key:value obects to be added to the file
@@ -149,6 +154,12 @@ function ZIMArchive (storage, path, callbackReady, callbackError) {
                 }
             ]).then(function () {
                 that.libzimReady = null;
+                if (that.searchOnly) {
+                    return that.addMetadataToZIMFile('Scraper').then(function () {
+                        that.setZimType();
+                        whenZimReady();
+                    });
+                }
                 // There is currently an exception thrown in the libzim wasm if we attempt to load a split ZIM archive, so we work around
                 var isSplitZim = /\.zima.$/i.test(that.file._files[0].name);
                 // In Electron, an archive the app knows only by its path (not as a File) is read by libzim in the main process,
@@ -529,10 +540,12 @@ ZIMArchive.prototype.findDirEntriesWithPrefixCaseSensitive = function (prefix, s
     var cns = this.getContentNamespace();
     // Search v1 article listing if available, otherwise fallback to v0
     var articleCount = this.file.articleCount || this.file.entryCount;
-    var searchFunction = appstate.selectedArchive.file.dirEntryByTitleIndex;
+    // Candlebook: search this archive's own file (not always the selected archive), so other archives can be searched too
+    var zimFile = this.file;
+    var searchFunction = zimFile.dirEntryByTitleIndex.bind(zimFile);
     if (search.searchUrlIndex) {
         articleCount = this.file.entryCount;
-        searchFunction = appstate.selectedArchive.file.dirEntryByUrlIndex;
+        searchFunction = zimFile.dirEntryByUrlIndex.bind(zimFile);
     }
     util.binarySearch(startIndex, articleCount, function (i) {
         return searchFunction(i).then(function (dirEntry) {

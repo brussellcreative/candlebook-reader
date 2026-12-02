@@ -44,9 +44,9 @@ function loadArchiveFromDeviceStorage (storage, path, callbackReady, callbackErr
  * @param {callbackZIMArchive} callbackError
  * @returns {ZIMArchive}
  */
-function loadArchiveFromFiles (files, callbackReady, callbackError) {
+function loadArchiveFromFiles (files, callbackReady, callbackError, searchOnly) {
     if (files.length >= 1) {
-        return new zimArchive.ZIMArchive(files, null, callbackReady, callbackError);
+        return new zimArchive.ZIMArchive(files, null, callbackReady, callbackError, searchOnly);
     }
 }
 

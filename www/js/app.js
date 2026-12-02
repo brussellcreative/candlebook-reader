@@ -8965,3 +8965,80 @@ function goToMainArticle () {
 }
 
 export default {};
+
+/**
+ * Candlebook: API for the Candlebook front screen (www/js/candlebook-home.js)
+ * - hasFiles(): whether the picked library files are available in this session (an iPhone forgets them on close)
+ * - activeBook(): file name of the archive being read
+ * - searchAll(prefix, perBook, onBook): title search in every picked archive; onBook(bookName, results) per archive
+ * - open(bookName, dirEntryId): open a search result, switching archive first when needed
+ */
+var candlebookSearchArchives = {};
+function candlebookFilesFor (name) {
+    var files = legacyFolderFiles.filter(function (f) {
+        return f.name === name || (/\.zimaa$/i.test(name) && util.isPartOfArchive(name, f.name));
+    });
+    return files.sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+}
+function candlebookArchive (name) {
+    if (appstate.selectedArchive && appstate.selectedArchive.file && appstate.selectedArchive.file._files[0].name === name) {
+        return Promise.resolve(appstate.selectedArchive);
+    }
+    if (candlebookSearchArchives[name]) return candlebookSearchArchives[name];
+    var files = candlebookFilesFor(name);
+    if (!files.length) return Promise.resolve(null);
+    candlebookSearchArchives[name] = new Promise(function (resolve) {
+        zimArchiveLoader.loadArchiveFromFiles(files, function (archive) { resolve(archive); }, function () { resolve(null); }, true);
+    });
+    return candlebookSearchArchives[name];
+}
+window.candlebook = {
+    hasFiles: function () {
+        return legacyFolderFiles.length > 0 || !!(appstate.selectedArchive && appstate.selectedArchive.isReady && appstate.selectedArchive.isReady());
+    },
+    activeBook: function () {
+        return appstate.selectedArchive && appstate.selectedArchive.file ? appstate.selectedArchive.file._files[0].name : '';
+    },
+    searchAll: function (prefix, perBook, onBook) {
+        var names = Array.prototype.map.call(document.getElementById('archiveList').options, function (o) { return o.value; })
+            .filter(function (v) { return /\.zim(aa)?$/i.test(v); });
+        if (!legacyFolderFiles.length) names = names.filter(function (n) { return n === window.candlebook.activeBook(); });
+        return Promise.all(names.map(function (name) {
+            return candlebookArchive(name).then(function (archive) {
+                if (!archive || !archive.isReady()) { onBook(name, []); return; }
+                return new Promise(function (resolve) {
+                    var search = { prefix: prefix, status: 'init', type: '', size: perBook || 6, searchTitleIndex: true };
+                    // A book that takes too long is reported with no results, so the search always finishes
+                    var limit = setTimeout(function () { search.status = 'cancelled'; onBook(name, []); resolve(); }, 12000);
+                    archive.findDirEntriesWithPrefix(search, function (dirEntries, s) {
+                        if (s && s.status !== 'complete' && s.status !== 'error') return;
+                        if (search.status === 'cancelled' && !(dirEntries && dirEntries.length)) return;
+                        clearTimeout(limit);
+                        onBook(name, (dirEntries || []).filter(function (d) { return d; }).map(function (d) {
+                            return { title: d.getTitleOrUrl(), id: d.toStringId() };
+                        }));
+                        resolve();
+                    }, true);
+                });
+            }).catch(function () { onBook(name, []); });
+        }));
+    },
+    open: function (name, dirEntryId) {
+        var launch = function () {
+            document.getElementById('configuration').style.display = 'none';
+            findDirEntryFromDirEntryIdAndLaunchArticleRead(dirEntryId);
+        };
+        if (window.candlebook.activeBook() === name && appstate.selectedArchive.isReady()) return launch();
+        archiveList.value = name;
+        archiveList.dispatchEvent(new Event('change', { bubbles: true }));
+        var tries = 0;
+        var wait = setInterval(function () {
+            tries++;
+            if (window.candlebook.activeBook() === name && appstate.selectedArchive.isReady()) {
+                clearInterval(wait);
+                // let the book's own landing page start first, then show the chosen article
+                setTimeout(launch, 700);
+            } else if (tries > 60) clearInterval(wait);
+        }, 300);
+    }
+};
