@@ -31,6 +31,7 @@
   .price{ font-size:1.6em; font-weight:800; margin:4px 0 2px; } .price small{ font-size:.5em; font-weight:500; color:var(--quiet); }
   .for{ font-size:.95em; margin:8px 0 12px; }
   .tier ul{ margin:0 0 4px; padding-left:20px; font-size:.92em; } .tier li{ margin:5px 0; }
+  .pitch{ font-size:.92em; color:#2E3A44; border-left:3px solid var(--orange); padding:2px 0 2px 10px; margin:0 0 12px; }
   .tier .note{ margin-top:auto; padding-top:12px; font-size:.8em; color:var(--quiet); }
   @media (max-width:820px){ .tiers{ grid-template-columns:1fr; } }
 
@@ -53,6 +54,15 @@
   .all b{ display:block; margin-bottom:2px; }
   .choose{ background:var(--navy); color:var(--cream); border-radius:18px; padding:20px; margin-top:12px; }
   .choose p{ margin:8px 0; } .choose b{ color:var(--orange); }
+    .why{ display:grid; grid-template-columns:1fr 1.4fr; gap:12px; }
+  .why > div{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; }
+  .why .paid{ border:2px solid var(--orange); }
+  .why h4{ margin:0 0 6px; font-size:1.05em; } .why ul{ margin:0; padding-left:20px; font-size:.92em; } .why li{ margin:6px 0; }
+  @media (max-width:820px){ .why{ grid-template-columns:1fr; } }
+  .soon{ background:var(--navy); color:var(--cream); border-radius:20px; padding:22px; }
+  .soon h2{ margin:6px 0 8px; font-size:1.4em; } .soon .lede2{ color:#D9D4C8; margin:0 0 14px; }
+  .soon .all div{ background:#1E2F3D; border-color:#2A3A47; color:#E8E4DA; }
+  .soon .pitch2{ margin:14px 0 0; color:#F4F1EA; border-left:3px solid var(--orange); padding-left:12px; }
   footer{ color:var(--quiet); font-size:.8em; padding:34px 0 48px; line-height:1.55; }
 </style>
 </head>
@@ -77,8 +87,9 @@
     <article class="tier">
       <h2>Tealight</h2>
       <div class="size">128 GB flash drive · Essentials</div>
-      <div class="price">$59 <small>beta price</small></div>
+      <div class="price">$59 <small>+ shipping</small></div>
       <p class="for"><strong>For:</strong> every household's emergency kit. Works on any laptop.</p>
+      <p class="pitch">The one you keep in the junk drawer and forget about until the night you need it. When the power's out and the phone has one bar, Tealight tells you how to make water safe, stop bleeding, keep the freezer cold and get the car started. It's small, cheap enough for every kit (and grandma's), and it runs on whatever laptop you have.</p>
       <ul>
         <li>Wikipedia, short version (the top of every article)</li>
         <li>Medical encyclopedia, with pictures</li>
@@ -92,8 +103,9 @@
       <span class="tag">Recommended</span>
       <h2>Taper</h2>
       <div class="size">256 GB flash drive · Complete</div>
-      <div class="price">$89 <small>beta price</small></div>
+      <div class="price">$89 <small>+ shipping</small></div>
       <p class="for"><strong>For:</strong> families who want the whole encyclopedia and a smarter AI.</p>
+      <p class="pitch">Everything in Tealight, without the "short version" asterisk. Every Wikipedia article in full, and, on newer laptops, a sharper AI that answers your questions in plain words, with the pages it used. It's the drive for the household that does its own repairs, homeschools, or just hates not knowing.</p>
       <ul>
         <li>Everything in Tealight</li>
         <li><strong>Every Wikipedia article in full</strong> (text, no pictures)</li>
@@ -104,8 +116,9 @@
     <article class="tier">
       <h2>Pillar</h2>
       <div class="size">1 TB portable SSD · Everything</div>
-      <div class="price">Coming soon</div>
+      <div class="price">$199 <small>+ shipping</small></div>
       <p class="for"><strong>For:</strong> the household or group that wants the most complete library, fast.</p>
+      <p class="pitch">The whole shelf. Wikipedia with every picture, step-by-step repair guides with photos, and the extra preparedness libraries, on a fast solid-state drive with room for your family's own documents and photos. It's the one for the prepper, the church, the neighborhood hub, or anyone who wants to buy once and be done.</p>
       <ul>
         <li>Everything in Taper</li>
         <li><strong>Wikipedia with all its pictures</strong></li>
@@ -148,7 +161,7 @@
         <tr><th>Drive type</th><td class="p">Flash drive</td><td class="p">Flash drive</td><td class="p">Portable SSD (faster)</td></tr>
         <tr><th>Library size</th><td class="p">About 67 GB</td><td class="p">About 124 GB</td><td class="p">About 260 GB</td></tr>
         <tr><th>Room for your own files</th><td class="p">About 48 GB</td><td class="p">About 110 GB</td><td class="p">About 670 GB</td></tr>
-        <tr><th>Price</th><td class="p">$59 (beta)</td><td class="p">$89 (beta)</td><td class="p">Coming soon</td></tr>
+        <tr><th>Price</th><td class="p">$59 + shipping</td><td class="p">$89 + shipping</td><td class="p">$199 + shipping</td></tr>
       </tbody>
     </table>
   </div>
@@ -168,10 +181,46 @@
     <p><b>Tight budget or a second kit?</b> <strong>Tealight</strong> covers the emergencies that matter most.</p>
     <p><b>Want everything, including repair guides with photos?</b> <strong>Pillar</strong>.</p>
   </div>
+  <h3 class="sec">Free on this site, or on a drive?</h3>
+  <div class="why">
+    <div class="free"><h4>Free here</h4>
+      <ul>
+        <li>The <a href="/reader/">Candlebook Reader</a> app for phones and computers</li>
+        <li>All Candlebook guides and checklists, built into the app</li>
+        <li>Everything in our libraries is free, open content. If you have the time and know-how, you can download it yourself.</li>
+      </ul>
+    </div>
+    <div class="paid"><h4>What a drive adds</h4>
+      <ul>
+        <li><strong>The library itself, ready to go.</strong> 67 to 260 GB, picked, checked for licenses and put together for you. Downloading it yourself takes hours, and you have to do it <em>before</em> the outage.</li>
+        <li><strong>Plug in and double-click.</strong> The software, maps, AI and launchers are set up and tested on Windows, Mac and Linux.</li>
+        <li><strong>A laptop that serves the whole house.</strong> Phones join over Wi-Fi and use the full library.</li>
+        <li><strong>Ask the library.</strong> An AI that answers from the library and shows its sources, all offline.</li>
+        <li><strong>A real person behind it.</strong> Every drive is built and tested by Bates Russell Creative, and has its own serial number.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sec">Coming soon</h3>
+  <section class="soon">
+    <span class="tag">Coming soon</span>
+    <h2>Chandelier: the solar-powered home library</h2>
+    <p class="lede2">Candlebook for the whole house, even when the grid is down. Chandelier is a small box that runs on sunlight, makes its own Wi-Fi network and serves the full Candlebook library to every phone, tablet and laptop in range. Nobody needs a laptop, an app or a password list. Join the Wi-Fi, open the browser, and the library is there.</p>
+    <div class="all">
+      <div><b>Its own Wi-Fi network</b>Works with no internet and no router. Any device with a web browser can connect.</div>
+      <div><b>Solar powered</b>A solar panel and battery keep it running through outages. It also plugs into the wall.</div>
+      <div><b>The full Pillar library</b>Wikipedia with pictures, repair guides, medical information, maps and Candlebook guides.</div>
+      <div><b>Ask the library</b>A built-in AI for plain-language answers with sources. We're testing which AI runs well on low power.</div>
+      <div><b>Your household's own shelf</b>Store your family's documents, plans and photos where everyone can reach them in an emergency.</div>
+      <div><b>Set up once, then forget it</b>It updates when you have internet and waits quietly for the day you don't.</div>
+    </div>
+    <p class="pitch2">When the lights go out, Chandelier stays lit. It's one quiet box on a shelf that turns your home, church or community center into a place where people can still look things up, plan and help each other. Price and release date to come.</p>
+  </section>
+
 </main>
 
 <footer class="wrap">
-  Candlebook is general information, not professional medical, legal or electrical advice, and it does not replace 911. AI answers can be wrong: check important answers against the sources it shows. Library sizes are approximate and can change between releases. Content comes from free and open projects under their own licenses; credits are on every drive. Bates Russell Creative LLC.
+  Candlebook is general information, not professional medical, legal or electrical advice, and it does not replace 911. AI answers can be wrong: check important answers against the sources it shows. Library sizes are approximate and can change between releases. Prices are in US dollars; shipping is by USPS Ground Advantage within the US. Content comes from free and open projects under their own licenses; credits are on every drive. Bates Russell Creative LLC.
 </footer>
 </body>
 </html>
