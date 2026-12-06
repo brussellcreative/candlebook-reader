@@ -63,6 +63,12 @@
   .soon h2{ margin:6px 0 8px; font-size:1.4em; } .soon .lede2{ color:#D9D4C8; margin:0 0 14px; }
   .soon .all div{ background:#1E2F3D; border-color:#2A3A47; color:#E8E4DA; }
   .soon .pitch2{ margin:14px 0 0; color:#F4F1EA; border-left:3px solid var(--orange); padding-left:12px; }
+  .signup{ margin-top:16px; background:#1E2F3D; border:1px solid #2A3A47; border-radius:16px; padding:16px; }
+  .signup .row{ display:flex; gap:8px; margin:8px 0; flex-wrap:wrap; }
+  .signup input[type=email]{ flex:1; min-width:200px; font:inherit; padding:11px 12px; border-radius:10px; border:0; }
+  .signup button{ font:inherit; font-weight:700; background:var(--orange); color:var(--navy); border:0; border-radius:10px; padding:11px 18px; cursor:pointer; }
+  .signup .opt{ font-size:.9em; color:#E8E4DA; } .signup .fine{ font-size:.78em; color:#A9B2BA; margin:8px 0 0; }
+  .signup .hp{ position:absolute; left:-9999px; }
   footer{ color:var(--quiet); font-size:.8em; padding:34px 0 48px; line-height:1.55; }
 </style>
 </head>
@@ -215,6 +221,17 @@
       <div><b>Set up once, then forget it</b>It updates when you have internet and waits quietly for the day you don't.</div>
     </div>
     <p class="pitch2">When the lights go out, Chandelier stays lit. It's one quiet box on a shelf that turns your home, church or community center into a place where people can still look things up, plan and help each other. Price and release date to come.</p>
+    <form class="signup" name="chandelier-waitlist" method="POST" action="/drives/thanks.html" data-netlify="true" netlify-honeypot="company">
+      <input type="hidden" name="form-name" value="chandelier-waitlist">
+      <p class="hp"><label>Leave this empty: <input name="company" tabindex="-1" autocomplete="off"></label></p>
+      <label for="cw-email"><b>Tell me when Chandelier is ready</b></label>
+      <div class="row">
+        <input id="cw-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+        <button type="submit">Notify me</button>
+      </div>
+      <label class="opt"><input type="checkbox" name="beta" value="yes"> I'd like to help test an early one</label>
+      <p class="fine">We'll only email you about Chandelier, and you can ask us to remove your address at any time. No spam, and we never sell or share it.</p>
+    </form>
   </section>
 
 </main>
