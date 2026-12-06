@@ -6,6 +6,8 @@ const out = '_site';
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, 'reader'), { recursive: true });
 fs.copyFileSync('candlebook/landing.html', path.join(out, 'index.html'));
+fs.mkdirSync(path.join(out, 'drives'), { recursive: true });
+fs.copyFileSync('candlebook/drives.html', path.join(out, 'drives', 'index.html'));
 for (const item of ['index.html', 'manifest.json', 'service-worker.js', 'replayWorker.js', 'LICENSE', 'README.md', 'archives', 'www']) {
   fs.cpSync(path.join('dist', item), path.join(out, 'reader', item), { recursive: true });
 }
