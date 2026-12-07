@@ -4,6 +4,10 @@
   publish = "_site"
 [build.environment]
   NODE_VERSION = "22"
+# Publish on purpose: each production deploy costs 15 Netlify credits, so a push to main publishes only when
+# its commit message (or the merged pull request's title) contains [publish]. Previews still build (free).
+[context.production]
+  ignore = "node ./candlebook/publish-gate.cjs"
 [[headers]]
   for = "/reader/service-worker.js"
   [headers.values]
