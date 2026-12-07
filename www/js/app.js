@@ -1996,8 +1996,8 @@ document.getElementById('allowInternetAccessCheck').addEventListener('change', f
         if (/^http/i.test(window.location.protocol)) {
             var message;
             if (!/PWA/.test(params.appType)) {
-                message = '<p>You are accessing Kiwix JS from a remote server, and it is not possible to disable Internet access fully without exiting the app.</p>' +
-                    '<p>Please visit <a href="https://kiwix.github.io/kiwix-js-pwa/app" target="_blank">Kiwix JS UWP/Electron/NWJS</a> to find an app version that will run fully offline.</p>';
+                message = '<p>You are accessing Candlebook Reader from a remote server, and it is not possible to disable Internet access fully without exiting the app.</p>' +
+                    '<p>Please use the Candlebook Reader on your Candlebook drive, which runs fully offline.</p>';
                 uiUtil.systemAlert(message);
                 this.checked = true;
                 params.allowInternetAccess = true;
@@ -3878,7 +3878,7 @@ function launchUWPServiceWorker () {
     var checkPWAIsOnline = function () {
         uiUtil.checkServerIsAccessible(params.PWAServer + 'www/img/icons/kiwix-32.png', launchPWA, function () {
             uiUtil.systemAlert('<p>The server is not currently accessible!</p>' +
-                '<p>(Kiwix needs one-time access to the server to cache the PWA).</p>' +
+                '<p>(Candlebook Reader needs one-time access to the server to cache the app).</p>' +
                 '<p>Please try again when you have a stable Internet connection.</p>', 'Error!');
         });
     };
