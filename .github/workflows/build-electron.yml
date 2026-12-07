@@ -257,7 +257,7 @@ jobs:
       if: github.event.inputs.target == 'artefacts'
       uses: actions/upload-artifact@main
       with:
-        name: kiwix-js-electron_linux
+        name: candlebook-reader_linux
         path: |
           dist/bld/Electron/*.AppImage
           dist/bld/Electron/*.deb
@@ -761,7 +761,7 @@ jobs:
       if: github.event.inputs.target == 'artefacts'
       uses: actions/upload-artifact@main
       with:
-        name: kiwix-js-electron_macos
+        name: candlebook-reader_macos
         path: |
           dist/bld/Electron/*.dmg
           dist/bld/Electron/*.zip
@@ -1035,7 +1035,7 @@ jobs:
             npm run dist-win-nsis-skipsigning
           }
           echo "Renaming Windows 7+ executable"
-          $files = @("Kiwix JS Electron", "WikiMed by Kiwix", "Wikivoyage by Kiwix")
+          $files = @((Get-Content ./package.json | ConvertFrom-Json).productName, "WikiMed by Kiwix", "Wikivoyage by Kiwix")
           foreach ($file in $files) {
             mv "dist/bld/Electron/$file Setup*.exe" "dist/bld/Electron/$file Win7 Setup $INPUT_VERSION_E.exe"
             mv "dist/bld/Electron/$file Setup*.exe.blockmap" "dist/bld/Electron/$file Win7 Setup $INPUT_VERSION_E.exe.blockmap"
@@ -1095,7 +1095,7 @@ jobs:
         # Determine phase 1 build targets based on app type
         # WikiMed: skip NSIS Setup (too large for signtool) and portable (too large to self-extract)
         # Wikivoyage: skip portable (too large to self-extract) but keep NSIS Setup
-        # Kiwix JS Electron: build all targets
+        # Candlebook Reader (Electron): build all targets
         $packageName = (Get-Content ./package.json | ConvertFrom-Json).name
         $phase1Targets = @()
         if ($packageName -notmatch 'wikimed') { $phase1Targets += 'NSIS:ia32' }
@@ -1249,7 +1249,7 @@ jobs:
       if: github.event.inputs.target == 'artefacts'
       uses: actions/upload-artifact@main
       with:
-        name: kiwix-js-electron_windows
+        name: candlebook-reader_windows
         path: |
           dist/bld/Electron/*.exe
           dist/bld/Electron/*.appx
@@ -1339,5 +1339,5 @@ jobs:
       if: github.event.inputs.target == 'artefacts'
       uses: actions/upload-artifact@main
       with:
-        name: kiwix-js-nwjs_windows
+        name: candlebook-reader-nwjs_windows
         path: dist/bld/nwjs/*.zip

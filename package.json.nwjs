@@ -1,11 +1,11 @@
 {
-  "name": "kiwix_js_windows",
-  "productName": "Kiwix JS Windows",
+  "name": "candlebook_reader",
+  "productName": "Candlebook Reader",
   "version": "3.9.61-N",
-  "description": "Kiwix JS Windows for NWJS",
+  "description": "Candlebook Reader for NW.js, based on Kiwix JS (GPL-3.0)",
   "main": "index.html",
   "nodejs": false,
-  "domain": "kiwix.js.windows",
+  "domain": "app.candlebook.reader",
   "window": {
     "width": 1280,
     "height": 960,
@@ -75,8 +75,9 @@
       "icon": "www/img/icons/kiwix-64.ico"
     }
   },
-  "repository": "https://github.com/kiwix/kiwix-js-pwa",
+  "repository": "https://github.com/brussellcreative/candlebook-reader",
   "keywords": [
+    "Candlebook",
     "Kiwix",
     "offline",
     "Wikipedia",
@@ -84,10 +85,9 @@
     "reader"
   ],
   "author": {
-    "name": "Kiwix",
-    "email": "kiwix@kiwix.org"
+    "name": "Candlebook"
   },
-  "maintainer": "Jaifroid",
+  "maintainer": "Candlebook",
   "license": "CC0-1.0",
   "devDependencies": {
     "nwjs-builder-phoenix": "^1.15.0"

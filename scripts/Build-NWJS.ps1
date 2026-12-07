@@ -47,7 +47,7 @@ foreach ($build in $builds) {
     }
     "`nBuilding $build $version..."
     $folderTarget = "$PSScriptRoot\..\dist\bld\nwjs\$build-$version"
-    $target = "$folderTarget\kiwix_js_windows$sep$appBuild"
+    $target = "$folderTarget\candlebook_reader$sep$appBuild"
     $fullTarget = "$target-$build"
     $sdk = ""
     if ($usesdk) {
@@ -91,10 +91,10 @@ foreach ($build in $builds) {
     md $archiveFolder
     cp "$root\dist\archives\$PackagedArchive", "$root\dist\archives\*.txt", "$root\dist\archives\README.md" $archiveFolder
     "Creating launchers..."
-    $launcherStub = $PSScriptRoot -replace 'scripts.*$', "dist\bld\nwjs\$build-$version\Start Kiwix JS Windows"
-    $foldername = "kiwix_js_windows$sep$appBuild-$build"
+    $launcherStub = $PSScriptRoot -replace 'scripts.*$', "dist\bld\nwjs\$build-$version\Start Candlebook Reader"
+    $foldername = "candlebook_reader$sep$appBuild-$build"
     # Batch file
-    $batch = '@cd "' + $foldername + '"' + "`r`n" + '@start "Kiwix JS Windows" "nw.exe"' + "`r`n"
+    $batch = '@cd "' + $foldername + '"' + "`r`n" + '@start "Candlebook Reader" "nw.exe"' + "`r`n"
     $batch > "$launcherStub.bat"
     # Shortcut
     $WshShell = New-Object -ComObject WScript.Shell
