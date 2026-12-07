@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- © 2026 William Russell / Bates Russell Creative LLC. All rights reserved. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14202B"><title>Open your Candlebook drive</title>
+<link rel="stylesheet" href="/site.css">
+<style>
+  .hero{ background:var(--navy); color:var(--cream); padding:26px 0 30px; }
+  .hero h1{ font-size:clamp(1.6em,4.6vw,2.2em); line-height:1.15; margin:0 0 8px; } .hero p{ color:#D9D4C8; margin:0; max-width:42rem; }
+  .go{ display:inline-block; margin-top:16px; background:var(--orange); color:var(--navy); font-weight:800; text-decoration:none; padding:14px 22px; border-radius:14px; font-size:1.05em; }
+  h2.sec{ font-size:.85em; text-transform:uppercase; letter-spacing:.07em; color:var(--quiet); margin:30px 0 10px; }
+  .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; counter-reset:s; }
+  .step{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; }
+  .step h3{ margin:0 0 6px; font-size:1.1em; } .step h3::before{ counter-increment:s; content:counter(s); display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--navy); color:var(--cream); font-size:.85em; margin-right:8px; }
+  .step p, .step li{ font-size:.93em; } .step ul{ padding-left:18px; margin:6px 0 0; }
+  @media (max-width:820px){ .steps{ grid-template-columns:1fr; } }
+  .cmp{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .cmp div{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; }
+  .cmp div.best{ border:2px solid var(--orange); } .cmp h3{ margin:0 0 6px; } .cmp ul{ margin:0; padding-left:20px; font-size:.93em; }
+  @media (max-width:820px){ .cmp{ grid-template-columns:1fr; } }
+  .tip{ background:#FFF7ED; border-left:4px solid var(--orange); padding:12px 14px; border-radius:0 12px 12px 0; margin-top:14px; font-size:.93em; }
+  .faq h3{ margin:18px 0 4px; font-size:1.02em; } .faq p{ margin:0; }
+  code{ background:#EEE9DF; padding:1px 6px; border-radius:6px; }
+</style></head>
+<body>
+<!--HEADER:update-->
+<section class="hero"><div class="wrap">
+  <h1>Update my drive</h1>
+  <p>Keep your Candlebook current while you still have internet. The update downloads only the books that changed, checks every file, and keeps your drive working the whole time.</p>
+</div></section>
+<main class="wrap">
+  <h2 class="sec">Three steps</h2>
+  <div class="steps">
+    <div class="step"><h3>Plug in</h3><p>Plug the drive into a computer that is online. A laptop on a good Wi-Fi connection is best. Plug the computer into power too.</p></div>
+    <div class="step"><h3>Double-click Update</h3><ul><li>Windows: <code>UPDATE-Windows.bat</code></li><li>Mac: <code>UPDATE-Mac.command</code></li><li>Linux: <code>bash UPDATE-Linux.sh</code></li></ul></div>
+    <div class="step"><h3>Let it finish</h3><p>Big books can take hours. If it stops, run Update again: it picks up where it left off. When it says <strong>Update complete</strong>, eject the drive.</p></div>
+  </div>
+  <div class="tip">Your <strong>update code</strong> is on the card that came with your drive, and in <code>UPDATE-CODE.txt</code> on the drive. The first time, the updater may ask you to type it.</div>
+
+  <h2 class="sec">What you get</h2>
+  <div class="cmp">
+    <div class="best"><h3>Included with every drive</h3><ul><li>One update, any time in the first year after you buy.</li><li>Newest versions of the library books on your drive.</li><li>New and improved Candlebook safety guides.</li></ul></div>
+    <div><h3>Candlebook Updates: $20 a year</h3><ul><li>One update within each year you sign up for.</li><li>Same downloads and checks as the included update.</li><li>See <a href="/drives/">Get a drive</a> for details.</li></ul></div>
+  </div>
+
+  <h2 class="sec">Questions</h2>
+  <div class="faq">
+    <h3>Does updating erase anything?</h3><p>No. Each new book is downloaded and checked first. The old version is removed only after the new one is good. If the drive is nearly full, the updater removes the old copy of that one book first and tells you.</p>
+    <h3>How much will it download?</h3><p>Only what changed. It tells you the total before it starts. A full refresh of a 256 GB drive can be over 100 GB, so use an unmetered connection.</p>
+    <h3>Where do the files come from?</h3><p>Library books come straight from the free Kiwix download servers. Candlebook guides come from this site. Every file is checked against its SHA-256 fingerprint before it goes on your drive.</p>
+    <h3>It says my drive has no update left.</h3><p>You have used this year's update. Candlebook Updates are $20 a year. If you think that is wrong, contact us with your serial number (in <code>SERIAL.txt</code>).</p>
+    <h3>It says it can't match my serial and code.</h3><p>Check <code>UPDATE-CODE.txt</code> against your card. Letters and numbers only; dashes and case don't matter. Still stuck? Contact us with your serial number. Never send us anything else from the drive.</p>
+    <h3>What does the update check record?</h3><p>Your drive's serial number, when an update started and finished, and which books changed. Nothing about you or what you read.</p>
+  </div>
+</main>
+
+<footer class="site-foot wrap">The Candlebook Reader is free, open-source software based on Kiwix JS (GPL-3.0). Source code: <a href="https://github.com/brussellcreative/candlebook-reader">github.com/brussellcreative/candlebook-reader</a>. Bates Russell Creative LLC.</footer>
+</body></html>

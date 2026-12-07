@@ -10,7 +10,7 @@ const path = require('path');
 const out = '_site';
 const site = 'candlebook/site';
 fs.rmSync(out, { recursive: true, force: true });
-for (const d of ['reader', 'guides', 'open', 'drives']) fs.mkdirSync(path.join(out, d), { recursive: true });
+for (const d of ['reader', 'guides', 'open', 'drives', 'update']) fs.mkdirSync(path.join(out, d), { recursive: true });
 
 const header = fs.readFileSync(path.join(site, 'header.html'), 'utf8');
 function withHeader (html, current) {
@@ -22,6 +22,7 @@ function write (file, html, current) { fs.writeFileSync(path.join(out, file), wi
 fs.copyFileSync(path.join(site, 'site.css'), path.join(out, 'site.css'));
 write('index.html', fs.readFileSync(path.join(site, 'index.html'), 'utf8'), 'home');
 write('open/index.html', fs.readFileSync(path.join(site, 'open.html'), 'utf8'), 'open');
+write('update/index.html', fs.readFileSync(path.join(site, 'update.html'), 'utf8'), 'update');
 write('drives/index.html', fs.readFileSync('candlebook/drives.html', 'utf8'), 'drives');
 fs.copyFileSync('candlebook/thanks.html', path.join(out, 'drives', 'thanks.html'));
 
@@ -35,6 +36,19 @@ for (const f of fs.readdirSync(gdir).filter(n => n.endsWith('.html'))) {
   html = html.replace('</body>', '</div>\n</body>');
   write(path.join('guides', f), html, 'guides');
 }
+
+// Candlebook Updates: the drive's own copies of the guides (drive-style links), with SHA-256 for the updater
+const crypto = require('crypto');
+fs.mkdirSync(path.join(out, 'updates', 'www', 'guides'), { recursive: true });
+const upd = { generatedAt: new Date().toISOString(), base: '/updates/www/', files: [] };
+const addFile = (rel) => {
+  const buf = fs.readFileSync(path.join('candlebook/drive-www', rel));
+  fs.writeFileSync(path.join(out, 'updates', 'www', rel), buf);
+  upd.files.push({ path: rel, sha256: crypto.createHash('sha256').update(buf).digest('hex'), size: buf.length });
+};
+addFile('candlebook.css');
+for (const f of fs.readdirSync('candlebook/drive-www/guides').filter(n => n.endsWith('.html')).sort()) addFile('guides/' + f);
+fs.writeFileSync(path.join(out, 'updates', 'guides.json'), JSON.stringify(upd, null, 2));
 
 for (const item of ['index.html', 'manifest.json', 'service-worker.js', 'replayWorker.js', 'LICENSE', 'README.md', 'archives', 'www']) {
   fs.cpSync(path.join('dist', item), path.join(out, 'reader', item), { recursive: true });

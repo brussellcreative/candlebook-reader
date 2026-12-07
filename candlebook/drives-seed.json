@@ -1,0 +1,19 @@
+{
+  "note": "Drives known to Candlebook Updates. Only SHA-256 fingerprints of update codes live here, never the codes. Codes are on each drive (UPDATE-CODE.txt), on its card, and in logs/update-codes.csv on the Home Base. New drives can also be added with POST /api/admin/drives {action:'add'}.",
+  "drives": [
+    {
+      "serial": "GD-2027.1-0001",
+      "tier": "complete",
+      "codeHash": "303c071f87c8cf883658fa42b21c5edabff44174a19425eca75e5d5158964e8c",
+      "soldAt": null,
+      "note": "beta drive"
+    },
+    {
+      "serial": "GD-2027.1-0002",
+      "tier": "essentials",
+      "codeHash": "7e35363bba6525e34dd1f6eec331bae6cd8e03b4e66aaa6ee4826f77d45fc3ed",
+      "soldAt": null,
+      "note": "beta drive"
+    }
+  ]
+}
