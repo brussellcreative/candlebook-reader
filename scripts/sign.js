@@ -46,7 +46,7 @@ export default async function (configuration) {
         process.exit(1);
     }
 
-    const signCommand = `"${signToolPath}" sign /sha1 ${sha1} /s My /fd sha256 /tr ${rfc3161TimeStampServer} /td sha256 /csp "eSignerKSP" /d "Kiwix JS Electron" /du "https://github.com/kiwix/kiwix-js-pwa#readme" /debug "${fileToSign}"`;
+    const signCommand = `"${signToolPath}" sign /sha1 ${sha1} /s My /fd sha256 /tr ${rfc3161TimeStampServer} /td sha256 /csp "eSignerKSP" /d "Candlebook Reader" /du "https://github.com/brussellcreative/candlebook-reader#readme" /debug "${fileToSign}"`;
 
     // Debug statement to print the full sign command
     console.log('Sign Command:', signCommand);

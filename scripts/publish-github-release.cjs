@@ -19,7 +19,7 @@
  *                    version in package.json, which is what electron-builder named the
  *                    artefacts after, so the tags and the filenames cannot disagree.
  *   --dir <path>     Build output directory (default: dist/bld/Electron)
- *   --repo <o/r>     Target repository (default: kiwix/kiwix-js-pwa)
+ *   --repo <o/r>     Target repository (default: this workflow's repository, or brussellcreative/candlebook-reader)
  *   --target <ref>   Commit to tag if the channel release must be created ($GITHUB_SHA)
  *   --only <regex>   Publish only artefacts whose filename matches (partial publishes)
  *   --no-channel     Publish to the human release only, leaving the channel untouched
@@ -37,8 +37,8 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const yaml = require('js-yaml');
 
-const CHANNEL_TITLE = 'Supplementary installation files for Kiwix JS Electron';
-const CHANNEL_BODY = 'Autoupdate files ONLY. Please go to https://kiwix.github.io/kiwix-js-pwa/app for the main release.';
+const CHANNEL_TITLE = 'Supplementary installation files for Candlebook Reader';
+const CHANNEL_BODY = 'Autoupdate files ONLY. Please go to https://candlebook.app/ for the main release.';
 
 /**
  * The oldest macOS that may ever be offered the modern macOS build, as a Darwin kernel
@@ -106,7 +106,7 @@ const ROUTES = [
 const PUBLISHABLE = /\.(exe|zip|msix|appx|appxbundle|7z|yml|blockmap|deb|rpm|AppImage|dmg)$/i;
 
 function parseArgs (argv) {
-    const opts = { dir: 'dist/bld/Electron', repo: 'kiwix/kiwix-js-pwa', target: process.env.GITHUB_SHA || '', upload: false };
+    const opts = { dir: 'dist/bld/Electron', repo: process.env.GITHUB_REPOSITORY || 'brussellcreative/candlebook-reader', target: process.env.GITHUB_SHA || '', upload: false };
     let i = 0;
     // Takes the next argv entry as a value, unless it is empty or is itself the next flag, in
     // which case none was given and it is left for the loop to read as a flag. Callers pass

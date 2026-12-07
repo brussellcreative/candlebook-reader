@@ -30,7 +30,7 @@ import uiUtil from './uiUtil.js';
  * The update server configuration
  */
 params.updateServer = {
-    url: 'https://api.github.com/repos/kiwix/kiwix-js-pwa/',
+    url: 'https://api.github.com/repos/brussellcreative/candlebook-reader/',
     releases: 'releases'
 };
 
@@ -44,7 +44,7 @@ params.updateServer = {
 function getBaseAppPattern () {
     return (params.packagedFile && /wikivoyage/.test(params.packagedFile)) ? 'wikivoyage'
         : (params.packagedFile && /wikimed|mdwiki/.test(params.packagedFile)) ? 'wikimed'
-            : 'windows|electron|kiwixwebapp_'; // Default value
+            : 'candlebook|windows|electron|kiwixwebapp_'; // Default value
 }
 
 /**

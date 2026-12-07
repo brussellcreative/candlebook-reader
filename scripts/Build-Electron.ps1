@@ -68,10 +68,13 @@ if ($electronbuild -eq "cloud") {
 # Package installer electron app for Windows
 "`nChecking for installer package for Windows..."
 $alt_tag = $text_tag -ireplace 'Windows', 'Electron'
-$comp_electron_archive = $base_dir + "Kiwix-JS-Electron-$base_tag.zip"
+# The main app's files are named after its productName (Candlebook Reader); the WikiMed and Wikivoyage flavours keep theirs
+$productName = (Get-Content ./package.json | ConvertFrom-Json).productName
+$productStub = $productName -replace '\s', '-'
+$comp_electron_archive = $base_dir + "$productStub-$base_tag.zip"
 $unpacked_folder = $base_dir + "win-ia32-unpacked"
-$WinInstaller = $base_dir + "Kiwix JS $alt_tag Setup $numeric_tag-E.exe"
-$winAppx = $base_dir + "Kiwix JS $alt_tag $numeric_tag-E.appx"
+$WinInstaller = $base_dir + "$productName Setup $numeric_tag-E.exe"
+$winAppx = $base_dir + "$productName $numeric_tag-E.appx"
 if ($alt_tag -imatch 'WikiMed|Wikivoyage') {
   $comp_electron_archive = $base_dir + "$text_tag-by-Kiwix-$base_tag.zip"
   $WinInstaller = $base_dir + "$alt_tag by Kiwix Setup $numeric_tag-E.exe"
@@ -192,9 +195,9 @@ if (-Not (($electronbuild -eq 'cloud') -or $old_windows_support -or (Test-Path $
     cp -r "$unpacked_folder\*" $compressed_assets_dir
   }
   "Creating launchers..."
-  $launcherStub = "$base_dir\Start Kiwix JS Electron"
+  $launcherStub = "$base_dir\Start $productName"
   # Batch file
-  $batch = '@cd "' + $foldername + '"' + "`r`n" + '@start "Kiwix JS Electron" "' + $executable + '"' + "`r`n"
+  $batch = '@cd "' + $foldername + '"' + "`r`n" + '@start "' + $productName + '" "' + $executable + '"' + "`r`n"
   if ($text_tag -match 'WikiMed|Wikivoyage') {
     $launcherStub = "$base_dir\Start $text_tag by Kiwix"
     $batch = '@cd "' + $foldername + '"' + "`r`n" + '@start "' + $text_tag + ' by Kiwix" "' + $executable + '"' + "`r`n"
@@ -212,7 +215,7 @@ if (-Not (($electronbuild -eq 'cloud') -or $old_windows_support -or (Test-Path $
     "Would have written batch file:"
     "$batch"
   }
-  $AddAppPackage = $base_dir + "Start*Kiwix*.*"
+  $AddAppPackage = $base_dir + "Start*.*"
   "Compressing: $AddAppPackage, $compressed_assets_dir to $comp_electron_archive"
   if (-Not $dryrun) {
     # Use tar instead of Compress-Archive (which has a 2GB stream limit for WikiMed/Wikivoyage)
@@ -223,7 +226,7 @@ if (-Not (($electronbuild -eq 'cloud') -or $old_windows_support -or (Test-Path $
 if ($electronbuild -eq "local" -and (-not $portableonly) -and (-not $winonly)) {
   # Package Electron app for Linux
   "`nChecking for Electron packages for Linux..."
-  $LinuxBasePackage = $base_dir + "Kiwix JS $alt_tag-$numeric_tag-E"
+  $LinuxBasePackage = $base_dir + "$productName-$numeric_tag-E"
   if ($alt_tag -imatch 'Wikivoyage|WikiMed') {
     $LinuxBasePackage = $base_dir + "$alt_tag by Kiwix-$numeric_tag-E"
   }

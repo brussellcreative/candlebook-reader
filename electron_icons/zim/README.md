@@ -1,7 +1,7 @@
 # ZIM file-type icons
 
 `16x16.png` … `256x256.png` are copies of the app's own `Square44x44Logo.altform-unplated_*`
-assets in `../appx`: the outlined Kiwix, which reads on both light and dark backgrounds, and is
+assets in `../appx`: the Candlebook candle on a transparent background, which is
 already what Windows shows for a ZIM (the APPX file association falls back to the app logo).
 Copying them here rather than pointing the build at `../appx` keeps the file-type icon free to
 diverge from the app icon, which is what a generic ZIM icon would eventually mean

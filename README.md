@@ -1,12 +1,19 @@
-# Kiwix JS for PWA, Windows and Linux (Electron, NWJS, UWP)
+# Candlebook Reader
 
-Demos:&emsp;[&nbsp;[Instal PWA on Desktop](screenshots/Install-PWA.md)&nbsp;]&emsp;[&nbsp;[Install and use: Android](screenshots/Demo-OPFS_Chrome_Android.md)&nbsp;]&emsp;[&nbsp;[Install and use: Firefox Android](screenshots/Install-PWA_Firefox_Android.md)&nbsp;]&emsp;[&nbsp;[Picking a folder of archives](screenshots/Folder-Picking.md)&nbsp;]&emsp;[&nbsp;[File handling (desktop)](screenshots/Demo-FileHandling.md)&nbsp;]&emsp;[&nbsp;[Demo all OPFS features](screenshots/Demo-OPFS_all_features.md)&nbsp;]&emsp;[&nbsp;[Adding app to Edge sidebar](screenshots/Add-KiwixPWA-to-Edge-sidebar.md)&nbsp;]
+Candlebook Reader is the reader app for Candlebook drives: offline libraries of Wikipedia, how-to guides and more
+that work with no internet. It runs in the browser and as an installable web app at https://candlebook.app/reader/ .
 
-[![Build](https://github.com/kiwix/kiwix-js-pwa/workflows/Build%20Electron%20and%20NWJS%20packages/badge.svg?query=branch%3Amain)](https://github.com/kiwix/kiwix-js-pwa/actions?query=branch%3Amain)
-[![Container image](https://img.shields.io/badge/ghcr.io-kiwix%2Fkiwix--pwa-blue?logo=docker)](https://github.com/kiwix/kiwix-js-pwa/pkgs/container/kiwix-pwa)
+Candlebook Reader is a fork of [Kiwix JS PWA](https://github.com/kiwix/kiwix-js-pwa) by the Kiwix project, and like
+Kiwix JS it is free software under the GNU General Public License v3 (see LICENSE). Candlebook is not made, endorsed or
+supported by the Kiwix project; please send Candlebook questions to Candlebook, not to Kiwix. See CANDLEBOOK.md for
+what Candlebook changed.
+
 [![Licence: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
-![Kiwix JS Seven Wonders Montage trans](https://user-images.githubusercontent.com/4304337/218268736-2820050c-289f-4d4b-aef9-7e9f4f33c658.png)
+## About the upstream project, Kiwix JS
+
+The rest of this file is the upstream Kiwix JS README, kept for reference. Its links, badges and download instructions
+are for the Kiwix project's own apps.
 
 **Kiwix is an offline browser for Wikipedia, Project Gutenberg, TED Talks, Wikivoyage, Stackexchange, and many other sites and resources.
 It makes knowledge available, in many different languages, to people with limited or no Internet access. The software and the content are
