@@ -3,9 +3,8 @@
 name: Build Electron and NWJS packages
 
 on:
-  schedule:
-  # Nightly run at 03:39 UTC
-    - cron: '39 03 * * *'
+  # Candlebook: the nightly schedule is removed. It rebuilt unchanged code and published
+  # it nowhere; start a build by hand when one is needed.
   workflow_dispatch:
     inputs:
       version:
@@ -247,7 +246,8 @@ jobs:
         if [[ -n "$INPUT_VERSION" ]]; then VERSION_ARG=(--version "$INPUT_VERSION"); fi
         node ./scripts/publish-github-release.cjs "${VERSION_ARG[@]}" --upload --skip-if-no-draft
     - name: Upload packages to Kiwix
-      if: github.ref_name == 'main' && github.event.inputs.target != 'artefacts' && github.event.inputs.publish_to != 'aws'
+      # Skipped when the Kiwix upload key is not set (as in this fork), since the upload can only fail
+      if: github.ref_name == 'main' && env.SSH_KEY != '' && github.event.inputs.target != 'artefacts' && github.event.inputs.publish_to != 'aws'
       run: |
         echo "$SSH_KEY" > ./scripts/ssh_key
         chmod 600 ./scripts/ssh_key
@@ -750,7 +750,8 @@ jobs:
         if [[ -n "$INPUT_VERSION" ]]; then VERSION_ARG=(--version "$INPUT_VERSION"); fi
         node ./scripts/publish-github-release.cjs "${VERSION_ARG[@]}" --upload --skip-if-no-draft
     - name: Upload packages to Kiwix
-      if: github.ref_name == 'main' && github.event.inputs.target != 'artefacts' && github.event.inputs.publish_to != 'aws'
+      # Skipped when the Kiwix upload key is not set (as in this fork), since the upload can only fail
+      if: github.ref_name == 'main' && env.SSH_KEY != '' && github.event.inputs.target != 'artefacts' && github.event.inputs.publish_to != 'aws'
       run: |
         echo "$SSH_KEY" > ./scripts/ssh_key
         chmod 600 ./scripts/ssh_key
@@ -1236,7 +1237,9 @@ jobs:
         # electron-builder no longer uploads the nsis/nsis-web/appx output itself, so this
         # is the single point at which the Windows job reaches GitHub. It runs after both
         # the electron-builder step and the portable build, so the whole set is on disk.
-        if ($Env:REF_NAME -eq "main") {
+        # Only main has anything to upload to the Kiwix server, and only when the upload key
+        # is set. Without it (as in this fork) scp can only fail, so publish to GitHub alone.
+        if ($Env:REF_NAME -eq "main" -and $Env:SSH_KEY) {
           ./scripts/Publish-ElectronPackages.ps1
         } else {
           echo "DEV: Note that only nightly builds launched from main will be published to the Kiwix server..."
@@ -1323,7 +1326,10 @@ jobs:
         $INPUT_VERSION = $Env:INPUT_VERSION
         $INPUT_TARGET = $Env:INPUT_TARGET
         $CRON_LAUNCHED = $Env:CRON_LAUNCHED
-        if ($Env:REF_NAME -eq "main") {
+        # Without the Kiwix upload key (as in this fork) scp can only fail, so publish to GitHub alone
+        if (-not $Env:SSH_KEY) {
+          ./scripts/Publish-ElectronPackages.ps1 -githubonly
+        } elseif ($Env:REF_NAME -eq "main") {
           ./scripts/Publish-ElectronPackages.ps1
         } else {
           echo "DEV: Note that this is a manual test build from branch $Env:REF_NAME"

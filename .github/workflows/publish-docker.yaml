@@ -7,13 +7,10 @@ name: Publish app implementation
 
 # Controls when the action will run. 
 on:
-  # Triggers the workflow on push to main
-  push:
-    branches: [ main ]
-  # Triggers the workflow when a release is publsihed or updated
-  release:
-    types: [ published ]
-
+  # Candlebook: the push and release triggers are removed. This workflow publishes to the
+  # Kiwix project's GitHub Pages, Docker image and live server, none of which this repo
+  # can or should reach; candlebook.app is built and published by Netlify instead.
+  # It can still be started by hand.
   # Call this for testing from the REST API with '{"version":"{tag}"}'
   # 'https://api.github.com/repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches'
   workflow_dispatch:
