@@ -67,7 +67,10 @@
         if (files.length && window.candlebook && !window.candlebook.hasFiles()) files = [];
         var h = '';
         if (!files.length) {
+            var installed = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
             h += '<section class="cbh-open"><h2>Your Candlebook drive</h2>' +
+                '<p class="cbh-intro">Read your Candlebook drive here, even with no internet. The safety guides below are always here, with or without the drive.</p>' +
+                (!installed && /Android|iPhone|iPad|iPod/.test(navigator.userAgent) ? '<p class="cbh-tip"><b>Tip:</b> save this to your home screen so it works offline. <a href="/open/" target="_blank" rel="noopener">How?</a></p>' : '') +
                 '<button class="cbh-big" id="cbhOpen">Open my Candlebook drive</button>' +
                 '<ol class="cbh-steps">' +
                 '<li>Plug in your Candlebook drive' + (isApple ? ' (USB-C, or with an adapter)' : '') + '.</li>' +

@@ -1,0 +1,18 @@
+/* © 2026 William Russell / Bates Russell Creative LLC. Shared look for candlebook.app pages. */
+:root{ --navy:#14202B; --navy2:#1E2F3D; --orange:#F97316; --ink-orange:#C2410C; --cream:#F4F1EA; --card:#fff; --ink:#14202B; --quiet:#56606A; --line:#E2DDD2; }
+*{ box-sizing:border-box; }
+body{ margin:0; font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--cream); color:var(--ink); }
+a{ color:var(--ink-orange); }
+.wrap{ max-width:1080px; margin:0 auto; padding:0 16px; }
+/* Site bar: the same three choices on every page */
+.site{ background:var(--navy); color:var(--cream); padding:10px 0; padding-top:max(10px, env(safe-area-inset-top)); position:sticky; top:0; z-index:100; }
+.site .wrap{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.brand{ display:flex; align-items:center; gap:9px; color:var(--cream); text-decoration:none; margin-right:auto; }
+.brand b{ font-size:1.15em; } .brand small{ display:block; color:#C9C4B8; font-size:.7em; margin-top:-3px; }
+.nav{ display:flex; gap:6px; }
+.nav a{ color:var(--cream); text-decoration:none; font-size:.85em; font-weight:600; padding:7px 11px; border-radius:10px; background:#22333F; white-space:nowrap; }
+.nav a.buy{ background:var(--orange); color:var(--navy); }
+.nav a[aria-current=page]{ outline:2px solid var(--orange); outline-offset:-2px; }
+@media (max-width:560px){ .brand small{ display:none; } .nav{ width:100%; } .nav a{ flex:1; text-align:center; padding:8px 6px; } }
+footer.site-foot{ color:var(--quiet); font-size:.8em; padding:30px 0 44px; line-height:1.55; }
+@media print{ .site, .noprint{ display:none !important; } body{ background:#fff; } }

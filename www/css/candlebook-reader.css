@@ -49,3 +49,6 @@ a { color:#C2410C; }
 #cbHome .cbh-spin{ display:inline-block; width:12px; height:12px; border:2px solid #E2DDD2; border-top-color:#F97316; border-radius:50%; animation:cbhsp .8s linear infinite; margin-right:6px; vertical-align:-1px; }
 @keyframes cbhsp{ to{ transform:rotate(360deg); } }
 @media (prefers-color-scheme: dark){ #cbHome #cbhQ, #cbHome .cbh-hit{ background:#1A2732; color:#F4F1EA; border-color:#2A3A47; } #cbHome #cbhQ{ border-color:#F97316; } }
+#cbHome .cbh-intro{ margin:0 0 12px; font-size:.95em; }
+#cbHome .cbh-tip{ background:#FFF7ED; border-left:4px solid #F97316; padding:8px 12px; border-radius:0 10px 10px 0; font-size:.88em; margin:0 0 12px; }
+#cbHome .cbh-tip a{ color:#C2410C; font-weight:700; }
