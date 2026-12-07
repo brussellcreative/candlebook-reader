@@ -413,7 +413,7 @@ if ($dryrun -or $buildonly -or $release.assets_url -imatch '^https:') {
     $NWJSAssets = @()
     $NWJSAssets = {$NWJSAssets}.Invoke()
     foreach ($stub in $stubs) {
-      $NWJSAsset = "$base_dir/kiwix_js_windows-$stub.zip"
+      $NWJSAsset = "$base_dir/candlebook_reader-$stub.zip"
       $NWJSAssets.Add($NWJSAsset)
       if (-Not (Test-Path $NWJSAsset -PathType Leaf)) { $found = $false }
       if (-Not $found) { "Unable to locate $NWJSAsset..." }

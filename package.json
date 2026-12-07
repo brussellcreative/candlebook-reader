@@ -1,14 +1,14 @@
 {
-  "name": "kiwix-js-electron",
-  "productName": "Kiwix JS Electron",
+  "name": "candlebook-reader",
+  "productName": "Candlebook Reader",
   "version": "3.9.61-E",
-  "description": "Kiwix JS offline ZIM archive reader packaged for the Electron framework",
+  "description": "Candlebook Reader, an offline reader for Candlebook drives, based on Kiwix JS (GPL-3.0)",
   "main": "main.cjs",
   "type": "module",
   "build": {
-    "appId": "kiwix.js.electron",
+    "appId": "app.candlebook.reader",
     "npmRebuild": false,
-    "productName": "Kiwix JS Electron",
+    "productName": "Candlebook Reader",
     "directories": {
       "output": "bld/Electron",
       "buildResources": "../electron_icons"
@@ -70,7 +70,7 @@
       ]
     },
     "mac": {
-      "appId": "org.kiwix.kiwixjs",
+      "appId": "app.candlebook.reader",
       "hardenedRuntime": true,
       "gatekeeperAssess": false,
       "notarize": true,
@@ -110,7 +110,8 @@
       ]
     },
     "linux": {
-      "executableName": "kiwix-js-electron",
+      "executableName": "candlebook-reader",
+      "maintainer": "Candlebook",
       "asar": "true",
       "extraResources": {
         "from": "archives",
@@ -147,7 +148,7 @@
     },
     "deb": {
       "fpm": [
-        "electron_icons/zim/org.kiwix.desktop.x-zim.xml=/usr/share/mime/packages/kiwix-js-electron.xml",
+        "electron_icons/zim/org.kiwix.desktop.x-zim.xml=/usr/share/mime/packages/candlebook-reader.xml",
         "electron_icons/zim/16x16.png=/usr/share/icons/hicolor/16x16/mimetypes/application-org.kiwix.desktop.x-zim.png",
         "electron_icons/zim/24x24.png=/usr/share/icons/hicolor/24x24/mimetypes/application-org.kiwix.desktop.x-zim.png",
         "electron_icons/zim/32x32.png=/usr/share/icons/hicolor/32x32/mimetypes/application-org.kiwix.desktop.x-zim.png",
@@ -157,7 +158,7 @@
     },
     "rpm": {
       "fpm": [
-        "electron_icons/zim/org.kiwix.desktop.x-zim.xml=/usr/share/mime/packages/kiwix-js-electron.xml",
+        "electron_icons/zim/org.kiwix.desktop.x-zim.xml=/usr/share/mime/packages/candlebook-reader.xml",
         "electron_icons/zim/16x16.png=/usr/share/icons/hicolor/16x16/mimetypes/application-org.kiwix.desktop.x-zim.png",
         "electron_icons/zim/24x24.png=/usr/share/icons/hicolor/24x24/mimetypes/application-org.kiwix.desktop.x-zim.png",
         "electron_icons/zim/32x32.png=/usr/share/icons/hicolor/32x32/mimetypes/application-org.kiwix.desktop.x-zim.png",
@@ -177,10 +178,10 @@
     },
     "appx": {
       "backgroundColor": "transparent",
-      "displayName": "Kiwix JS",
-      "identityName": "Kiwix.KiwixJS",
-      "publisher": "CN=Association Kiwix, O=Association Kiwix, L=Lausanne, S=Canton of Vaud, C=CH",
-      "publisherDisplayName": "Association Kiwix",
+      "displayName": "Candlebook Reader",
+      "identityName": "Candlebook.CandlebookReader",
+      "publisher": "CN=Candlebook",
+      "publisherDisplayName": "Candlebook",
       "languages": "en-GB",
       "showNameOnTiles": "true"
     },
@@ -228,8 +229,9 @@
     "postpackage-win": "(robocopy archives bld\\Electron\\kiwix-js-pwa-win32-ia32\\resources\\app\\archives\\ > null) ^& IF %ERRORLEVEL% LSS 8 SET ERRORLEVEL = 0",
     "postpackage-linux": "(robocopy archives bld\\Electron\\kiwix-js-pwa-linux-x64\\archives\\ > null) ^& IF %ERRORLEVEL% LSS 8 SET ERRORLEVEL = 0"
   },
-  "repository": "https://github.com/kiwix/kiwix-js-pwa",
+  "repository": "https://github.com/brussellcreative/candlebook-reader",
   "keywords": [
+    "Candlebook",
     "Kiwix",
     "offline",
     "Wikipedia",
@@ -237,10 +239,9 @@
     "reader"
   ],
   "author": {
-    "name": "Kiwix",
-    "email": "kiwix@kiwix.org"
+    "name": "Candlebook"
   },
-  "maintainer": "Jaifroid",
+  "maintainer": "Candlebook",
   "license": "CC0-1.0",
   "devDependencies": {
     "@babel/cli": "^7.21.5",

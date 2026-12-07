@@ -1,6 +1,6 @@
-owner: kiwix
-repo: kiwix-js-pwa
+owner: brussellcreative
+repo: candlebook-reader
 provider: github
-updaterCacheDirName: kiwix-js-electron-updater
+updaterCacheDirName: candlebook-reader-updater
 publisherName:
-  - Association Kiwix
+  - Candlebook
