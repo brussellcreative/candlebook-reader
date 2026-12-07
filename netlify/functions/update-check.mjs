@@ -36,6 +36,7 @@ export default async (req) => {
   if (tsv) {
     const lines = [['OK', grant.id, grant.kind, grant.until].join('\t')];
     for (const b of m.books) lines.push(['BOOK', b.stem, b.file, b.url, b.size, b.sha256url].join('\t'));
+    for (const r of m.retired || []) lines.push(['DROP', r].join('\t'));
     for (const f of guides.files || []) lines.push(['GUIDE', f.path, new URL(guides.base + f.path, req.url).href, f.sha256].join('\t'));
     return text(lines.join('\n') + '\n');
   }
