@@ -10,7 +10,7 @@ const path = require('path');
 const out = '_site';
 const site = 'candlebook/site';
 fs.rmSync(out, { recursive: true, force: true });
-for (const d of ['reader', 'guides', 'open', 'drives', 'update']) fs.mkdirSync(path.join(out, d), { recursive: true });
+for (const d of ['reader', 'guides', 'open', 'drives', 'update', 'start']) fs.mkdirSync(path.join(out, d), { recursive: true });
 
 const header = fs.readFileSync(path.join(site, 'header.html'), 'utf8');
 function withHeader (html, current) {
@@ -23,6 +23,7 @@ fs.copyFileSync(path.join(site, 'site.css'), path.join(out, 'site.css'));
 write('index.html', fs.readFileSync(path.join(site, 'index.html'), 'utf8'), 'home');
 write('open/index.html', fs.readFileSync(path.join(site, 'open.html'), 'utf8'), 'open');
 write('update/index.html', fs.readFileSync(path.join(site, 'update.html'), 'utf8'), 'update');
+write('start/index.html', fs.readFileSync(path.join(site, 'start.html'), 'utf8'), 'start');
 write('drives/index.html', fs.readFileSync('candlebook/drives.html', 'utf8'), 'drives');
 fs.copyFileSync('candlebook/thanks.html', path.join(out, 'drives', 'thanks.html'));
 
