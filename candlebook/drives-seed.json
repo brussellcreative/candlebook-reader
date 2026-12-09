@@ -14,6 +14,27 @@
       "codeHash": "7e35363bba6525e34dd1f6eec331bae6cd8e03b4e66aaa6ee4826f77d45fc3ed",
       "soldAt": null,
       "note": "beta drive"
+    },
+    {
+      "serial": "GD-2027.1-0003",
+      "tier": "essentials",
+      "codeHash": "cbcbe8015cbc7e78d519299be8845671000c7368cc06859fd1c0bd28bc4069fb",
+      "soldAt": null,
+      "note": "family tester"
+    },
+    {
+      "serial": "GD-2027.1-0004",
+      "tier": "essentials",
+      "codeHash": "48735b24a9af42cd4dc41ec7beb3e61a0e76180f96b618fdbe2cbad3fe45ee15",
+      "soldAt": null,
+      "note": "family tester"
+    },
+    {
+      "serial": "GD-2027.1-0005",
+      "tier": "complete",
+      "codeHash": "fdfe3ab5b3c0ec648ba8e8db454ba7fb4a2f800e0e655eefc20c72af66afb3d5",
+      "soldAt": null,
+      "note": "family tester"
     }
   ]
 }
