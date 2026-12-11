@@ -23,6 +23,12 @@
   code{ background:#EEE9DF; padding:1px 6px; border-radius:6px; }
   .big{ font-size:1.05em; } .kit{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin-top:12px; }
   .warn{ background:#FBEBEB; border-left:4px solid #B3261E; padding:12px 14px; border-radius:0 12px 12px 0; margin-top:14px; font-size:.93em; }
+  .dmap{ display:grid; grid-template-columns:minmax(260px,1fr) 1.4fr; gap:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; }
+  .dmap .tree{ background:#14202B; color:#F4F1EA; border-radius:12px; padding:14px; font-size:.9em; line-height:1.9; }
+  .dmap .tree code{ background:none; color:#F4F1EA; padding:0; } .dmap .tree .in{ padding-left:28px; font-size:.85em; color:#C9C4B8; line-height:1.4; margin-bottom:4px; } .dmap .tree .in code{ color:#F9B27A; }
+  .dmap .tree .dim{ opacity:.6; } .dmap .fi, .dmap .fo{ display:inline-block; width:22px; color:#F97316; }
+  .dmap ul{ margin:0; padding-left:20px; font-size:.93em; } .dmap li{ margin:6px 0; }
+  @media (max-width:820px){ .dmap{ grid-template-columns:1fr; } }
 </style></head>
 <body>
 <!--HEADER:start-->
@@ -33,30 +39,56 @@
 <main class="wrap">
   <div class="tip big"><strong>Not ready to look now?</strong> That's fine. Put the drive and the card together somewhere you'll find them in the dark: with your flashlight or emergency kit. Try it once when you have ten minutes, so you know it works before you need it.</div>
 
-  <h2 class="sec">Open it on a laptop (best)</h2>
+  <h2 class="sec">Open it on a laptop</h2>
   <div class="steps">
     <div class="step"><h3>Plug it in</h3><p>Any Windows, Mac or Linux laptop. No internet needed. Charge the laptop when you can: in an outage it is your screen.</p></div>
     <div class="step"><h3>Double-click Start</h3><p>Open the drive and double-click the one for your computer:</p><ul><li>Windows: <code>START-HERE-Windows.bat</code></li><li>Mac: <code>START-HERE-Mac.command</code></li><li>Linux: <code>START-HERE-Linux.sh</code></li></ul><p>If the computer asks whether to open or run it, say yes.</p></div>
     <div class="step"><h3>Read</h3><p>Your web browser opens to Candlebook. The first start can take a minute. Begin with the safety guides, or type a question in the search box.</p></div>
   </div>
 
-  <h2 class="sec">Phones and tablets</h2>
+  <h2 class="sec">What's on your drive</h2>
+  <div class="dmap">
+    <div class="tree" aria-label="Files on the drive">
+      <div><span class="fi">&#9654;</span><code>START-HERE-Windows.bat</code></div>
+      <div><span class="fi">&#9654;</span><code>START-HERE-Mac.command</code></div>
+      <div><span class="fi">&#9654;</span><code>START-HERE-Linux.sh</code></div>
+      <div><span class="fi">&#9776;</span><code>READ-ME-FIRST.txt</code></div>
+      <div><span class="fo">&#128193;</span><code>Tools</code></div>
+      <div class="in"><code>UPDATE</code>, <code>SHARE-WITH-PHONES</code>, <code>CHECK-MY-DRIVE</code>, <code>STOP</code> (Windows)</div>
+      <div><span class="fo">&#128193;</span><code>My Files</code></div>
+      <div class="dim"><span class="fo">&#128193;</span><code>Candlebook</code> (may be hidden)</div>
+    </div>
+    <ul>
+      <li><strong>START-HERE</strong> opens Candlebook. Pick the one for your computer.</li>
+      <li><strong>READ-ME-FIRST.txt</strong> has these steps and your drive's serial number at the top.</li>
+      <li><strong>Tools</strong>: UPDATE gets the newest books and guides (needs internet). SHARE-WITH-PHONES lets phones and tablets use it. CHECK-MY-DRIVE finds anything missing or damaged and says how to fix it.</li>
+      <li><strong>My Files</strong> is yours: copies of IDs, insurance cards, medicine lists, your family plan. Updates never touch it. Anyone with the drive can open it, so keep the drive somewhere safe.</li>
+      <li><strong>Candlebook</strong> holds the library, maps, AI and programs. Please don't move, rename or delete it.</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">Phones and tablets: share from the laptop</h2>
+  <div class="steps">
+    <div class="step"><h3>Same Wi-Fi</h3><p>Put the phone on the same Wi-Fi as the laptop. The Wi-Fi doesn't need internet.</p></div>
+    <div class="step"><h3>Double-click Share</h3><p>On the drive, open the <code>Tools</code> folder and double-click <code>SHARE-WITH-PHONES</code> for your computer. The browser shows an address like <code>http://192.168.1.20:8000</code>.</p></div>
+    <div class="step"><h3>Type the address</h3><p>Type it into the phone's browser. Every phone and tablet gets the guides, the library, the maps and the helper, all from the one laptop.</p></div>
+  </div>
   <div class="kit">
-    <p><strong>Share from the laptop.</strong> With the drive running, double-click <code>SHARE-WITH-PHONES</code> for your computer. Phones on the same Wi-Fi can then read Candlebook in their browser.</p>
-    <p><strong>Phone on its own.</strong> While you still have internet, open <a href="/reader/">candlebook.app/reader</a> once and add it to your home screen. Later, with the drive plugged into the phone (USB-C adapter), open the library files from the drive. <a href="/open/">How to open your drive</a>.</p>
+    <p><strong>Power out and Wi-Fi down?</strong> Phones still need a Wi-Fi network to reach the laptop, but it doesn't need internet. A home router plugged into a small battery backup keeps working in an outage, and that is the most reliable way. Many Android phones can also make a hotspot with no signal, and some Windows laptops can too.</p>
+    <p><strong>Try it once on a normal day,</strong> with the router unplugged, so you know which way works in your home.</p>
   </div>
 
   <h2 class="sec">Keep it current</h2>
-  <div class="kit"><p>Your drive includes one update in its first year. Your update code is on your card and in <code>UPDATE-CODE.txt</code> on the drive. <a href="/update/">How updating works</a>.</p></div>
+  <div class="kit"><p>Your drive includes one update in its first year. Your update code is on your card. To update, double-click <code>UPDATE</code> in the drive's <code>Tools</code> folder. <a href="/update/">How updating works</a>.</p></div>
 
   <div class="warn"><strong>In an emergency, call 911 first.</strong> Candlebook is a library, not a rescue service. It doesn't replace 911, a doctor or official alerts.</div>
 
   <h2 class="sec">Testers</h2>
-  <div class="kit"><p>Thank you for trying a Candlebook. What confused you, what you looked for and couldn't find, and what you liked are all useful. Email <a href="mailto:b.russell.creative@gmail.com?subject=Candlebook%20tester%20notes">b.russell.creative@gmail.com</a> with your drive's serial number (in <code>SERIAL.txt</code>).</p></div>
+  <div class="kit"><p>Thank you for trying a Candlebook. What confused you, what you looked for and couldn't find, and what you liked are all useful. Email <a href="mailto:b.russell.creative@gmail.com?subject=Candlebook%20tester%20notes">b.russell.creative@gmail.com</a> with your drive's serial number (at the top of <code>READ-ME-FIRST.txt</code>).</p></div>
 
   <h2 class="sec">Questions</h2>
   <div class="faq">
-    <h3>Nothing happens when I double-click.</h3><p>On a Mac, right-click the file and choose Open. On Windows, if a blue box says it protected your PC, choose More info, then Run anyway. Still stuck? Open the drive's <code>README.txt</code>.</p>
+    <h3>Nothing happens when I double-click.</h3><p>On a Mac, right-click the file and choose Open. On Windows, if a blue box says it protected your PC, choose More info, then Run anyway. Still stuck? Open the drive's <code>READ-ME-FIRST.txt</code>.</p>
     <h3>Can I copy it?</h3><p>Keep your drive as it is so updates work. The free safety guides are also on this site to share.</p>
     <h3>Where is this page?</h3><p>It's at candlebook.app/start, the address on your card. It will always be there.</p>
   </div>
