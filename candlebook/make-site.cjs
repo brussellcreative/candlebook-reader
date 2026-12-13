@@ -50,6 +50,10 @@ const addFile = (rel) => {
 };
 addFile('candlebook.css');
 for (const f of fs.readdirSync('candlebook/drive-www/guides').filter(n => n.endsWith('.html')).sort()) addFile('guides/' + f);
+// Fill-in PDF forms: on the site at /forms/ and sent to drives as updates
+fs.mkdirSync(path.join(out, 'forms'), { recursive: true });
+fs.mkdirSync(path.join(out, 'updates', 'www', 'forms'), { recursive: true });
+for (const f of fs.readdirSync('candlebook/drive-www/forms').filter(n => n.endsWith('.pdf')).sort()) { fs.copyFileSync(path.join('candlebook/drive-www/forms', f), path.join(out, 'forms', f)); addFile('forms/' + f); }
 fs.writeFileSync(path.join(out, 'updates', 'guides.json'), JSON.stringify(upd, null, 2));
 
 for (const item of ['index.html', 'manifest.json', 'service-worker.js', 'replayWorker.js', 'LICENSE', 'README.md', 'archives', 'www']) {
