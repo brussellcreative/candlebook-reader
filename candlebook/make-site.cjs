@@ -2,7 +2,7 @@
 //   /            home: safety first, then three paths (guides, open my drive, get a drive)
 //   /guides/     the Candlebook safety guides, readable and printable on the web
 //   /open/       how to open a Candlebook drive in the browser (the Reader), set up for offline use
-//   /drives/     compare and buy drives (+ Chandelier waitlist)
+//   /drives/     compare and order drives (order request form, + Chandelier waitlist)
 //   /reader/     the Candlebook Reader web app
 // Every page except the Reader gets the same site header (candlebook/site/header.html).
 const fs = require('fs');
@@ -26,6 +26,7 @@ write('update/index.html', fs.readFileSync(path.join(site, 'update.html'), 'utf8
 write('start/index.html', fs.readFileSync(path.join(site, 'start.html'), 'utf8'), 'start');
 write('drives/index.html', fs.readFileSync('candlebook/drives.html', 'utf8'), 'drives');
 fs.copyFileSync('candlebook/thanks.html', path.join(out, 'drives', 'thanks.html'));
+fs.copyFileSync('candlebook/ordered.html', path.join(out, 'drives', 'ordered.html'));
 
 // Guides: the same task cards the Reader carries, with the site header and a link back to the guide list
 fs.copyFileSync('www/candlebook/candlebook.css', path.join(out, 'candlebook.css'));
