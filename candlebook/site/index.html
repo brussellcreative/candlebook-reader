@@ -8,10 +8,12 @@
 </head>
 <body class="home">
 <!--HEADER:home-->
+<main id="main">
 <div class="top" id="top" data-power="off">
   <div class="copy">
     <h1>Emergency answers when the internet is out.</h1>
-    <p><strong>Ready when the internet isn't.</strong> Power out, cell towers down, or a storm on the way? Start with these. They're free, they work on your phone, and you can print them.</p>
+    <p><strong>Ready when the internet isn't.</strong> Free safety guides to read on your phone or print for your kit.</p>
+    <p class="first"><strong>In danger? Call 911 first.</strong></p>
   </div>
   <!-- The book stack is the menu. Positions (percent of the picture) come from the 3D scene: --l/t/w/h wide, --pl/pt/pw/ph phone. -->
   <div class="stage">
@@ -30,8 +32,8 @@
     </nav>
   </div>
   <button type="button" class="switch" aria-pressed="false" hidden><span class="plate" aria-hidden="true"><span></span></span><span class="say">Turn the power back on</span></button>
+  <button type="button" class="calm" hidden>Pause the storm</button>
 </div>
-<main>
   <section class="why"><h2><span>A candle for when the lights go out.</span> <span>A book for when the internet does.</span></h2></section>
 
   <section class="row">
@@ -42,14 +44,15 @@
 
   <section class="row flip">
     <div class="pic"><div class="cam"><img src="/img/photo-plug.webp" alt="Hands plugging a black USB drive into the side of a laptop by flashlight." width="1200" height="800" loading="lazy" decoding="async"></div><span class="beam" aria-hidden="true"></span></div>
-    <div class="side"><h2>Open my drive</h2><p>Plug it into a laptop and double-click. Phones and tablets join the laptop over <span style="white-space:nowrap">Wi-Fi</span>, even with no internet.</p><a class="btn" href="/open/">How to open your drive</a></div>
+    <div class="side"><h2>The whole library, on one drive</h2><p>Wikipedia, medical and repair answers, maps, these guides, and an AI that shows the pages it used. Plug it into a Windows, Mac or Linux laptop and double-click. Phones and tablets join the laptop over <span style="white-space:nowrap">Wi-Fi</span>, even with no internet.</p><a class="btn" href="/drives/#included">See what's on it</a><p class="own">Already have one? <a href="/open/">Open my drive</a></p></div>
     <div class="second"><div class="pic"><div class="cam"><picture><source media="(max-width:820px)" srcset="/img/photo-share-m.webp"><img src="/img/photo-share.webp" alt="Three people holding phones around one laptop in a dark living room, all showing Candlebook guides." width="1200" height="800" loading="lazy" decoding="async"></picture></div><span class="beam" aria-hidden="true"></span></div></div>
   </section>
 
   <section class="get">
-    <div class="pitch"><h2>Get a drive before it happens</h2><p>A USB drive with Wikipedia, medical and repair answers, maps, these guides and an offline AI. Plug it into any laptop. No internet needed.</p><a class="btn buy" href="/drives/">Compare drives, from $69</a></div>
+    <div class="pitch"><h2>Get a drive before it happens</h2><p>Set it up on a calm day, and you'll know what to do on a dark one.</p><a class="btn buy" href="/drives/">Compare drives, from $69</a></div>
     <div class="pic wide"><div class="cam"><img src="/img/drives.webp" alt="Three lit candles, short, tall and wide, each with a USB drive in front of it." width="1200" height="735" loading="lazy" decoding="async"><canvas id="rain2" aria-hidden="true"></canvas><i class="halo" style="--x:22%;--y:62%;--s:34%"></i><i class="halo" style="--x:50%;--y:30%;--s:38%"></i><i class="halo" style="--x:78.5%;--y:43%;--s:40%"></i></div></div>
-    <ul class="tiers"><li><b>Tealight</b>128 GB, $69</li><li><b>Taper</b>256 GB, $119</li><li><b>Pillar</b>1 TB, $199</li></ul>
+    <ul class="tiers"><li><a href="/drives/#tealight"><b>Tealight</b>128 GB, $69</a></li><li><a href="/drives/#taper"><b>Taper</b>256 GB, $119</a></li><li><a href="/drives/#pillar"><b>Pillar</b>1 TB, $199</a></li></ul>
+    <p class="ship">Plus shipping. US only for now.</p>
   </section>
 
   <section class="dawn">
@@ -63,13 +66,15 @@
 
   <section class="what">
     <div><p>We look everything up online, until we can't. Storms, wildfires, earthquakes and outages take the internet down right when people need answers most.</p><p>Candlebook keeps those answers within reach: free guides on this site, and drives that carry a whole library you can use with no signal at all.</p></div>
+    <div><h2>Start on a calm day</h2>
     <ul>
-      <li><strong>Plan ahead:</strong> fill in a <a href="/guides/family-plan.html">family emergency plan</a> and print the guides.</li>
-      <li><strong>Phones and tablets:</strong> share a Candlebook drive from one laptop, so every phone in the house can use it over Wi-Fi, even with no internet.</li>
-      <li><strong>Households:</strong> a <a href="/drives/">Candlebook drive</a> turns any laptop into an offline library for the whole house.</li>
-    </ul>
+      <li><a href="/guides/family-plan.html">Fill in a family emergency plan</a></li>
+      <li><a href="/guides/my-info.html">Write down medicines and documents</a></li>
+      <li><a href="/guides/pets.html">Make a plan for your pets</a></li>
+      <li><a href="/guides/">Print the guides for your kit</a></li>
+    </ul></div>
   </section>
 </main>
-<footer class="foot"><p>Candlebook is general information, not professional medical, legal or electrical advice, and it does not replace 911. If you can reach emergency services, call them first. Bates Russell Creative LLC. Some images on this page are AI-generated.</p></footer>
+<!--FOOTER-->
 <script src="/home.js" defer></script>
 </body></html>

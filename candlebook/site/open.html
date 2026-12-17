@@ -4,53 +4,37 @@
 <meta name="theme-color" content="#14202B"><title>Open your Candlebook drive</title>
 <meta name="description" content="How to open a Candlebook drive on a laptop, and share it with phones and tablets over Wi-Fi with no internet.">
 <link rel="stylesheet" href="/site.css">
-<style>
-  .hero{ background:var(--navy); color:var(--cream); padding:26px 0 30px; }
-  .hero h1{ font-size:clamp(1.6em,4.6vw,2.2em); line-height:1.15; margin:0 0 8px; } .hero p{ color:#D9D4C8; margin:0; max-width:42rem; }
-  .go{ display:inline-block; margin-top:16px; background:var(--orange); color:var(--navy); font-weight:800; text-decoration:none; padding:14px 22px; border-radius:14px; font-size:1.05em; }
-  h2.sec{ font-size:.85em; text-transform:uppercase; letter-spacing:.07em; color:var(--quiet); margin:30px 0 10px; }
-  .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; counter-reset:s; }
-  .step{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; }
-  .step h3{ margin:0 0 6px; font-size:1.1em; } .step h3::before{ counter-increment:s; content:counter(s); display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--navy); color:var(--cream); font-size:.85em; margin-right:8px; }
-  .step p, .step li{ font-size:.93em; } .step ul{ padding-left:18px; margin:6px 0 0; }
-  @media (max-width:820px){ .steps{ grid-template-columns:1fr; } }
-  .cmp{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .cmp div{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; }
-  .cmp div.best{ border:2px solid var(--orange); } .cmp h3{ margin:0 0 6px; } .cmp ul{ margin:0; padding-left:20px; font-size:.93em; }
-  @media (max-width:820px){ .cmp{ grid-template-columns:1fr; } }
-  .tip{ background:#FFF7ED; border-left:4px solid var(--orange); padding:12px 14px; border-radius:0 12px 12px 0; margin-top:14px; font-size:.93em; }
-  .dmap{ display:grid; grid-template-columns:minmax(260px,1fr) 1.4fr; gap:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; }
-  .dmap .tree{ background:#14202B; color:#F4F1EA; border-radius:12px; padding:14px; font-size:.9em; line-height:1.9; }
-  .dmap .tree code{ background:none; color:#F4F1EA; padding:0; } .dmap .tree .in{ padding-left:28px; font-size:.85em; color:#C9C4B8; line-height:1.4; margin-bottom:4px; } .dmap .tree .in code{ color:#F9B27A; }
-  .dmap .tree .dim{ opacity:.6; } .dmap .fi, .dmap .fo{ display:inline-block; width:22px; color:#F97316; }
-  .dmap ul{ margin:0; padding-left:20px; font-size:.93em; } .dmap li{ margin:6px 0; }
-  @media (max-width:820px){ .dmap{ grid-template-columns:1fr; } }
-</style></head>
-<body>
+</head>
+<body class="blue">
 <!--HEADER:open-->
-<section class="hero"><div class="wrap">
+<main id="main">
+<section class="cover photo"><div class="wrap">
+  <div>
   <h1>Open your Candlebook drive</h1>
   <p>Candlebook runs on a laptop: plug in, double-click, and the whole library opens in your web browser with no internet. Phones and tablets join the laptop over Wi-Fi.</p>
+  </div>
+  <img src="/img/photo-plug.webp" alt="Hands plugging a USB drive into the side of a laptop by flashlight." width="1200" height="800">
 </div></section>
-<main class="wrap">
-  <h2 class="sec">On a laptop</h2>
+<div class="edges" aria-hidden="true"></div>
+<div class="wrap page">
+  <h2>On a laptop</h2>
   <div class="steps">
     <div class="step"><h3>Plug it in</h3><p>Any Windows, Mac or Linux laptop. Charge the laptop when you can: in an outage it is your screen.</p></div>
     <div class="step"><h3>Double-click Start</h3><ul><li>Windows: <code>START-HERE-Windows.bat</code></li><li>Mac: <code>START-HERE-Mac.command</code> (first time: right-click, then Open)</li><li>Linux: <code>START-HERE-Linux.sh</code></li></ul></div>
     <div class="step"><h3>Read and ask</h3><p>Your browser opens Candlebook: guides, the library, the North America map and the AI helper. Keep the small Candlebook window open while you use it.</p></div>
   </div>
 
-  <h2 class="sec">What's on your drive</h2>
+  <h2>What's on your drive</h2>
   <div class="dmap">
-    <div class="tree" aria-label="Files on the drive">
-      <div><span class="fi">&#9654;</span><code>START-HERE-Windows.bat</code></div>
-      <div><span class="fi">&#9654;</span><code>START-HERE-Mac.command</code></div>
-      <div><span class="fi">&#9654;</span><code>START-HERE-Linux.sh</code></div>
-      <div><span class="fi">&#9776;</span><code>READ-ME-FIRST.txt</code></div>
-      <div><span class="fo">&#128193;</span><code>Tools</code></div>
+    <div class="tree" role="group" aria-label="Files on the drive">
+      <div><span class="fi"></span><code>START-HERE-Windows.bat</code></div>
+      <div><span class="fi"></span><code>START-HERE-Mac.command</code></div>
+      <div><span class="fi"></span><code>START-HERE-Linux.sh</code></div>
+      <div><span class="fi txt"></span><code>READ-ME-FIRST.txt</code></div>
+      <div><span class="fo"></span><code>Tools</code></div>
       <div class="in"><code>UPDATE</code>, <code>SHARE-WITH-PHONES</code>, <code>CHECK-MY-DRIVE</code>, <code>STOP</code> (Windows)</div>
-      <div><span class="fo">&#128193;</span><code>My Files</code></div>
-      <div class="dim"><span class="fo">&#128193;</span><code>Candlebook</code> (may be hidden)</div>
+      <div><span class="fo"></span><code>My Files</code></div>
+      <div class="dim"><span class="fo"></span><code>Candlebook</code> (may be hidden)</div>
     </div>
     <ul>
       <li><strong>START-HERE</strong> opens Candlebook. Pick the one for your computer.</li>
@@ -69,13 +53,14 @@
   </div>
   <div class="tip"><strong>Power out and Wi-Fi down?</strong> Phones still need a Wi-Fi network to reach the laptop. A home router on a small battery backup keeps working in an outage, and many Android phones can make a hotspot with no signal. Try sharing once on a normal day so you know what works in your home.</div>
 
-  <h2 class="sec">Keep the laptop going</h2>
+  <h2>Keep the laptop going</h2>
   <div class="cmp">
     <div><h3>Before</h3><ul><li>Keep the laptop charged and with your kit.</li><li>A laptop power bank (60 W USB-C or more) or a power station adds hours.</li><li>Print the guides you'd need most.</li></ul></div>
     <div><h3>During</h3><ul><li>Battery saver on, brightness down.</li><li>Use the guides and search first. The AI uses the most power.</li><li>Close Candlebook and sleep the laptop between uses.</li></ul></div>
   </div>
 
-  <p style="margin-top:22px">New drive? Start at <a href="/start/">candlebook.app/start</a>. Have one already? <a href="/update/">Update my drive</a>. Don't have one yet? <a href="/drives/">Compare Candlebook drives</a>.</p>
+  <p class="more">New drive? Start at <a href="/start/">candlebook.app/start</a>. Have one already? <a href="/update/">Update my drive</a>. Don't have one yet? <a href="/drives/">Compare Candlebook drives</a>.</p>
+</div>
 </main>
-<footer class="site-foot wrap">The Candlebook Reader is free, open-source software based on Kiwix JS (GPL-3.0). Source code: <a href="https://github.com/brussellcreative/candlebook-reader">github.com/brussellcreative/candlebook-reader</a>. Bates Russell Creative LLC.</footer>
+<!--FOOTER-->
 </body></html>

@@ -18,6 +18,13 @@
   });
   btn.removeAttribute('aria-pressed'); // the words on the button already change
 
+  // Anyone bothered by the movement can stop it, and the choice is remembered
+  const calm = $('.calm'); let paused = false;
+  const setCalm = (v) => { paused = v; document.body.classList.toggle('stilled', v); if (v) document.querySelectorAll('.pic,.second,.dawn').forEach((e) => e.style.removeProperty('--p')); calm.textContent = v ? 'Start the storm' : 'Pause the storm'; };
+  try { if (localStorage.getItem('calm') === '1') setCalm(true); } catch (e) { /* private window */ }
+  calm.hidden = false;
+  calm.addEventListener('click', () => { setCalm(!paused); try { localStorage.setItem('calm', paused ? '1' : '0'); } catch (e) { /* private window */ } });
+
   // Rain runs down the glass only: the books and the candle are cut out (percent of the picture)
   const books = [...document.querySelectorAll('.bk')].map((b) => { const v = (n) => +b.style.getPropertyValue(n); return { wide: [v('--l'), v('--t'), v('--w')], phone: [v('--pl'), v('--pt'), v('--pw')] }; });
   const rnd = Math.random;
@@ -50,18 +57,18 @@
   }
 
   // Photos drift, the flashlight beam moves and the sun comes up as you scroll
-  const blocks = [...document.querySelectorAll('.pic,.second,.dawn')].map((e) => ({ e, dawn: e.matches('.dawn'), p: -1 }));
+  const blocks = [...document.querySelectorAll('.pic,.second,.dawn')].map((e) => ({ e, dawn: e.matches('.dawn') }));
   function scroll () {
     const vh = innerHeight;
     for (const b of blocks) {
       const r = b.e.getBoundingClientRect();
       const p = Math.max(0, Math.min(1, b.dawn ? (vh * 0.62 - r.top) / (Math.min(vh, r.height) * 0.72) : (vh - r.top) / (vh + r.height)));
-      if (b.p !== p) { b.p = p; b.e.style.setProperty('--p', p.toFixed(3)); }
+      const t = p.toFixed(3); if (b.e.style.getPropertyValue('--p') !== t) b.e.style.setProperty('--p', t);
     }
   }
   let last = 0;
   function loop (t) {
-    requestAnimationFrame(loop); scroll();
+    requestAnimationFrame(loop); if (paused) return; scroll();
     if (still.matches || t - last < 30) return; last = t;
     for (const R of panes) { const r = R.c.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) draw(R); }
   }

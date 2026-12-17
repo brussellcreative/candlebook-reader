@@ -8,232 +8,66 @@
 <title>Compare Candlebook drives</title>
 <link rel="stylesheet" href="/site.css">
 <meta name="description" content="Compare the three Candlebook drives: Tealight (128 GB), Taper (256 GB) and Pillar (1 TB). An offline library, guides, maps and AI that work with no internet.">
-<style>
-  :root{ --navy:#14202B; --orange:#F97316; --ink-orange:#C2410C; --cream:#F4F1EA; --card:#fff; --ink:#14202B; --quiet:#56606A; --line:#E2DDD2; --yes:#15803D; }
-  *{ box-sizing:border-box; }
-  body{ margin:0; font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--cream); color:var(--ink); }
-  a{ color:var(--ink-orange); }
-  .wrap{ max-width:1080px; margin:0 auto; padding:0 16px; }
-  .hero{ background:var(--navy); color:var(--cream); padding:8px 0 34px; }
-  h1{ font-size:clamp(1.6em,4.5vw,2.3em); line-height:1.15; margin:26px 0 8px; }
-  .lede{ color:#D9D4C8; max-width:44rem; margin:0; }
-
-  /* Tier cards */
-  .tiers{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:-22px; }
-  .tier{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; display:flex; flex-direction:column; box-shadow:0 4px 18px rgba(20,32,43,.08); }
-  .tier.pop{ border:2px solid var(--orange); }
-  .tag{ align-self:flex-start; font-size:.72em; font-weight:700; text-transform:uppercase; letter-spacing:.06em; background:var(--orange); color:var(--navy); padding:3px 9px; border-radius:999px; margin-bottom:8px; }
-  .tier h2{ margin:0; font-size:1.45em; } .size{ color:var(--quiet); font-size:.9em; margin-bottom:10px; }
-  .price{ font-size:1.6em; font-weight:800; margin:4px 0 2px; } .price small{ font-size:.5em; font-weight:500; color:var(--quiet); }
-  .for{ font-size:.95em; margin:8px 0 12px; }
-  .tier ul{ margin:0 0 4px; padding-left:20px; font-size:.92em; } .tier li{ margin:5px 0; }
-  .pitch{ font-size:.92em; color:#2E3A44; border-left:3px solid var(--orange); padding:2px 0 2px 10px; margin:0 0 12px; }
-  .tier .note{ margin-top:auto; padding-top:12px; font-size:.8em; color:var(--quiet); }
-  @media (max-width:820px){ .tiers{ grid-template-columns:1fr; } }
-
-  /* Comparison table */
-  h3.sec{ font-size:.85em; text-transform:uppercase; letter-spacing:.07em; color:var(--quiet); margin:40px 0 10px; }
-  .tablewrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; background:var(--card); border:1px solid var(--line); border-radius:16px; }
-  table{ border-collapse:collapse; width:100%; min-width:620px; font-size:.92em; }
-  th, td{ padding:11px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
-  thead th{ position:sticky; top:0; background:var(--navy); color:var(--cream); font-size:.9em; }
-  thead th small{ display:block; color:#C9C4B8; font-weight:400; }
-  tbody th{ font-weight:600; width:34%; } tbody th small{ display:block; font-weight:400; color:var(--quiet); font-size:.85em; }
-  tr.group th{ background:#EEE9DD; font-size:.78em; text-transform:uppercase; letter-spacing:.06em; color:var(--quiet); }
-  td.y{ color:var(--yes); font-weight:700; } td.n{ color:#9AA1A8; } td.p{ font-weight:600; }
-  .y::before{ content:"✓ "; } .n::before{ content:"× "; }
-  tr:last-child th, tr:last-child td{ border-bottom:0; }
-
-  /* Everyone gets */
-  .all{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; }
-  .all div{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; font-size:.92em; }
-  .all b{ display:block; margin-bottom:2px; }
-  .choose{ background:var(--navy); color:var(--cream); border-radius:18px; padding:20px; margin-top:12px; }
-  .choose p{ margin:8px 0; } .choose b{ color:var(--orange); }
-    .why{ display:grid; grid-template-columns:1fr 1.4fr; gap:12px; }
-  .why > div{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; }
-  .why .paid{ border:2px solid var(--orange); }
-  .why h4{ margin:0 0 6px; font-size:1.05em; } .why ul{ margin:0; padding-left:20px; font-size:.92em; } .why li{ margin:6px 0; }
-  @media (max-width:820px){ .why{ grid-template-columns:1fr; } }
-  .soon{ background:var(--navy); color:var(--cream); border-radius:20px; padding:22px; }
-  .soon h2{ margin:6px 0 8px; font-size:1.4em; } .soon .lede2{ color:#D9D4C8; margin:0 0 14px; }
-  .soon .all div{ background:#1E2F3D; border-color:#2A3A47; color:#E8E4DA; }
-  .soon .pitch2{ margin:14px 0 0; color:#F4F1EA; border-left:3px solid var(--orange); padding-left:12px; }
-  .signup{ margin-top:16px; background:#1E2F3D; border:1px solid #2A3A47; border-radius:16px; padding:16px; }
-  .signup .row{ display:flex; gap:8px; margin:8px 0; flex-wrap:wrap; }
-  .signup input[type=email]{ flex:1; min-width:200px; font:inherit; padding:11px 12px; border-radius:10px; border:0; }
-  .signup button{ font:inherit; font-weight:700; background:var(--orange); color:var(--navy); border:0; border-radius:10px; padding:11px 18px; cursor:pointer; }
-  .signup .opt{ font-size:.9em; color:#E8E4DA; } .signup .fine{ font-size:.78em; color:#A9B2BA; margin:8px 0 0; }
-  .signup .hp{ position:absolute; left:-9999px; }
-  .upd{ display:grid; grid-template-columns:1fr 1.3fr; gap:16px; background:var(--card); border:2px solid var(--orange); border-radius:18px; padding:20px; }
-  .upd h2{ margin:6px 0 6px; font-size:1.3em; } .upd p{ margin:0; } .upd ul{ margin:0; padding-left:20px; font-size:.93em; } .upd li{ margin:6px 0; }
-  @media (max-width:820px){ .upd{ grid-template-columns:1fr; } }
-  .tier a.order{ display:block; text-align:center; margin-top:10px; background:var(--navy); color:var(--cream); font-weight:700; text-decoration:none; padding:12px; border-radius:12px; }
-  .tier.pop a.order{ background:var(--orange); color:var(--navy); }
-  .orderbox{ display:grid; grid-template-columns:1fr 1.1fr; gap:18px; background:var(--card); border:2px solid var(--orange); border-radius:18px; padding:20px; }
-  .orderbox h2{ margin:0 0 6px; font-size:1.3em; } .orderbox p{ margin:0 0 10px; } .orderbox .small{ font-size:.9em; color:#2E3A44; }
-  .oform{ display:grid; gap:10px; } .oform label{ display:grid; gap:4px; font-weight:600; font-size:.92em; }
-  .oform input, .oform select, .oform textarea{ font:inherit; font-weight:400; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; }
-  .oform button{ font:inherit; font-weight:800; background:var(--orange); color:var(--navy); border:0; border-radius:12px; padding:13px; cursor:pointer; }
-  .oform .fine{ font-size:.78em; color:var(--quiet); margin:0; } .oform .hp{ position:absolute; left:-9999px; }
-  @media (max-width:820px){ .orderbox{ grid-template-columns:1fr; } }
-  #order{ scroll-margin-top:90px; }
-  .faq h3{ margin:16px 0 4px; font-size:1.02em; } .faq p{ margin:0; }
-  footer:not(.site-foot){ color:var(--quiet); font-size:.8em; padding:34px 0 48px; line-height:1.55; }
-</style>
+<link rel="stylesheet" href="/drives.css">
 </head>
-<body>
+<body class="blue drives">
  <!--HEADER:drives-->
-<section class="hero">
+<main id="main">
+<section class="table">
   <div class="wrap">
     <h1>Which Candlebook drive is right for you?</h1>
-    <p class="lede">Every Candlebook drive works with no internet: plug it into a laptop, double-click, and you have how-to answers, medical information, maps and guides when the power or the internet is out. The bigger the drive, the more it holds.</p>
+    <p class="lede">Every Candlebook drive works with no internet. Plug it into a laptop, double-click, and you have how-to answers, medical information, maps and guides when the power or the internet is out. The bigger the drive, the more it holds.</p>
+  </div>
+  <img class="candles" src="/img/drives.webp" alt="Three lit candles, short, tall and wide, each with a USB drive in front of it." width="1200" height="735">
+  <div class="wrap tiers">
+    <article id="tealight">
+      <h2>Tealight</h2>
+      <p class="size">128 GB flash drive</p>
+      <p class="price">$69 <small>plus shipping</small></p>
+      <p><strong>For every household's emergency kit.</strong> The one you keep in the junk drawer and forget about until the night you need it. When the power's out and the phone has one bar, Tealight tells you how to make water safe, stop bleeding, keep the freezer cold and get the car started. It's small, and cheap enough for every kit (and grandma's).</p>
+      <a class="btn order" href="#order" data-tier="Tealight">Order Tealight</a>
+    </article>
+    <article id="taper" class="pick">
+      <h2>Taper</h2>
+      <p class="size">256 GB flash drive, our pick</p>
+      <p class="price">$119 <small>plus shipping</small></p>
+      <p><strong>For families who want the whole encyclopedia and a smarter AI.</strong> Everything in Tealight, without the "short version" asterisk. Every Wikipedia article in full, and, on newer laptops, a sharper AI that answers in plain words with the pages it used. It's the drive for the household that does its own repairs, homeschools, or just hates not knowing.</p>
+      <a class="btn buy order" href="#order" data-tier="Taper">Order Taper</a>
+    </article>
+    <article id="pillar">
+      <h2>Pillar</h2>
+      <p class="size">1 TB portable SSD</p>
+      <p class="price">$199 <small>plus shipping</small></p>
+      <p><strong>For the household or group with files of its own.</strong> Everything in Taper on a faster solid-state drive, with plenty of room for your family's documents and photos. It's the one for a church, a neighborhood hub, or anyone who wants to buy once and be done.</p>
+      <a class="btn order" href="#order" data-tier="Pillar">Order Pillar</a>
+    </article>
   </div>
 </section>
+<div class="edges" aria-hidden="true"></div>
 
-<main class="wrap">
-  <section class="tiers" aria-label="The three drives">
-    <article class="tier">
-      <h2>Tealight</h2>
-      <div class="size">128 GB flash drive · Essentials</div>
-      <div class="price">$69 <small>+ shipping</small></div>
-      <p class="for"><strong>For:</strong> every household's emergency kit. Works on any laptop.</p>
-      <p class="pitch">The one you keep in the junk drawer and forget about until the night you need it. When the power's out and the phone has one bar, Tealight tells you how to make water safe, stop bleeding, keep the freezer cold and get the car started. It's small, cheap enough for every kit (and grandma's), and it runs on whatever laptop you have.</p>
-      <ul>
-        <li>Wikipedia, short version (the top of every article)</li>
-        <li>Medical encyclopedia</li>
-        <li>Home repair, car, electronics and outdoor how-to answers</li>
-        <li>Candlebook guides, government guides and offline maps</li>
-        <li>AI that answers questions with sources, stronger on laptops with 16 GB of memory</li>
-      </ul>
-      <p class="note">Room for your own files: about 19 GB</p>
-      <a class="order" href="#order" data-tier="Tealight">Order Tealight</a>
-    </article>
-    <article class="tier pop">
-      <span class="tag">Recommended</span>
-      <h2>Taper</h2>
-      <div class="size">256 GB flash drive · Complete</div>
-      <div class="price">$119 <small>+ shipping</small></div>
-      <p class="for"><strong>For:</strong> families who want the whole encyclopedia and a smarter AI.</p>
-      <p class="pitch">Everything in Tealight, without the "short version" asterisk. Every Wikipedia article in full, and, on newer laptops, a sharper AI that answers your questions in plain words, with the pages it used. It's the drive for the household that does its own repairs, homeschools, or just hates not knowing.</p>
-      <ul>
-        <li>Everything in Tealight</li>
-        <li><strong>Every Wikipedia article in full</strong> (text, no pictures)</li>
-        <li><strong>Larger, smarter AI</strong> for laptops with 24 GB of memory or more</li>
-      </ul>
-      <p class="note">Room for your own files: about 80 GB</p>
-      <a class="order" href="#order" data-tier="Taper">Order Taper</a>
-    </article>
-    <article class="tier">
-      <h2>Pillar</h2>
-      <div class="size">1 TB portable SSD · Everything</div>
-      <div class="price">$199 <small>+ shipping</small></div>
-      <p class="for"><strong>For:</strong> the household or group that wants the library on a fast drive with plenty of room for its own files.</p>
-      <p class="pitch">Everything in Taper on a fast solid-state drive, with room for your family's own documents and photos. It's the one for the prepper, the church, the neighborhood hub, or anyone who wants to buy once and be done.</p>
-      <ul>
-        <li>Everything in Taper</li>
-        <li>Faster solid-state drive</li>
-      </ul>
-      <p class="note">Room for your own files: about 600 GB</p>
-      <a class="order" href="#order" data-tier="Pillar">Order Pillar</a>
-    </article>
-  </section>
-
-  <h3 class="sec">Side by side</h3>
-  <div class="tablewrap">
-    <table>
-      <thead>
-        <tr><th scope="col">What's included</th><th scope="col">Tealight<small>128 GB</small></th><th scope="col">Taper<small>256 GB</small></th><th scope="col">Pillar<small>1 TB SSD</small></th></tr>
-      </thead>
+<div class="wrap page">
+  <section aria-labelledby="diff">
+    <h2 id="diff">What's different</h2>
+    <p>All three carry the same guides, maps, medical and how-to library. This is what changes.</p>
+    <table class="diff">
+      <thead><tr><td></td><th scope="col">Tealight</th><th scope="col">Taper</th><th scope="col">Pillar</th></tr></thead>
       <tbody>
-        <tr class="group"><th colspan="4">Reference</th></tr>
-        <tr><th>Wikipedia<small>Articles on almost anything</small></th><td class="p">Short version</td><td class="p">Every article, full text</td><td class="p">Every article, full text</td></tr>
-        <tr><th>Medical encyclopedia<small>Diseases, injuries, medicines</small></th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-        <tr><th>Chemistry encyclopedia</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-        <tr><th>Textbooks, dictionary and travel guides<small>Wikibooks, Wiktionary, Wikivoyage</small></th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-        <tr class="group"><th colspan="4">How-to and repair</th></tr>
-        <tr><th>How-to answers<small>Home repair, cars, electronics, gardening, cooking, outdoors, ham radio, sustainable living</small></th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-        <tr><th>Appropedia<small>Low-cost, do-it-yourself solutions</small></th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-        <tr class="group"><th colspan="4">Emergency</th></tr>
-        <tr><th>Candlebook guides<small>Someone hurt, power out, safe water, earthquake, flood, heat and smoke, wildfire, winter storm, car, pets, family plan, keeping the laptop powered, radio, a medical and document sheet</small></th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-        <tr><th>Government guides (PDF)<small>FEMA, EPA, USDA canning, Army survival, Army first aid</small></th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-        <tr><th>Offline maps<small>Street map of North America with town search, plus topographic maps of the Portland area</small></th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-        <tr class="group"><th colspan="4">Ask the library (AI)</th></tr>
-        <tr><th>Small AI<small>Plain answers with sources, on any laptop with 8 GB of memory</small></th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-        <tr><th>Stronger AI<small>Turns on by itself on laptops with 16 GB of memory</small></th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-        <tr><th>Largest AI<small>Turns on by itself on laptops with 24 GB of memory or more</small></th><td class="n">No</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-        <tr class="group"><th colspan="4">Using it</th></tr>
-        <tr><th>Windows, Mac and Linux laptops</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-        <tr><th>Phones and tablets<small>One laptop shares the full library over Wi-Fi, no internet needed</small></th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-        <tr><th>My Files folder<small>A place on the drive for your own photos and papers. Updates never touch it.</small></th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-        <tr><th>Drive type</th><td class="p">Flash drive</td><td class="p">Flash drive</td><td class="p">Portable SSD (faster)</td></tr>
-        <tr><th>Library size</th><td class="p">About 105 GB</td><td class="p">About 165 GB</td><td class="p">About 330 GB</td></tr>
-        <tr><th>Room for your own files</th><td class="p">About 19 GB</td><td class="p">About 80 GB</td><td class="p">About 600 GB</td></tr>
-        <tr><th>Price</th><td class="p">$69 + shipping</td><td class="p">$119 + shipping</td><td class="p">$199 + shipping</td></tr>
+        <tr><th scope="row">Wikipedia</th><td>Short version: the top of every article</td><td>Every article, full text, no pictures</td><td>Every article, full text, no pictures</td></tr>
+        <tr><th scope="row">Largest AI, for laptops with 24 GB of memory or more</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Drive</th><td>Flash drive</td><td>Flash drive</td><td>Portable SSD (faster)</td></tr>
+        <tr><th scope="row">Library size</th><td>About 105 GB</td><td>About 165 GB</td><td>About 330 GB</td></tr>
+        <tr><th scope="row">Room for your own files</th><td>About 19 GB</td><td>About 80 GB</td><td>About 600 GB</td></tr>
       </tbody>
     </table>
-  </div>
-
-  <h3 class="sec">Keep it current</h3>
-  <section class="upd">
-    <div>
-      <span class="tag">Included</span>
-      <h2>Candlebook Updates: $20 a year</h2>
-      <p>Wikipedia, the how-to answers and our guides keep improving. With Candlebook Updates, your drive keeps up, and you never mail anything back.</p>
-    </div>
-    <ul>
-      <li><strong>Plug in and double-click Update</strong> in the drive's Tools folder. While you have internet, the drive downloads the newest library and Candlebook guides by itself.</li>
-      <li><strong>New guides and add-ons as they come out:</strong> more emergencies, local guides and new libraries.</li>
-      <li><strong>Nothing to send back</strong> and no downtime. Your drive keeps working the whole time.</li>
-      <li><strong>One update is included</strong> with every drive. Use it any time in the first year after you buy.</li>
-      <li><a href="/update/">How updating works</a>.</li>
-    </ul>
+    <p><strong>Not sure?</strong> Choose Taper. It has the complete encyclopedia. On a tight budget, or for a second kit, Tealight covers the emergencies that matter most.</p>
   </section>
 
-  <h3 class="sec">Every drive includes</h3>
-  <div class="all">
-    <div><b>No internet needed</b>Everything runs from the drive. Nothing is sent anywhere.</div>
-    <div><b>Plug in and double-click</b>Double-click START-HERE for your computer. Candlebook opens in your web browser.</div>
-    <div><b>Phones and tablets too</b>Double-click SHARE-WITH-PHONES and every phone on the laptop's Wi-Fi can use the library, with no internet.</div>
-    <div><b>My Files</b>A folder for your own copies of IDs, insurance cards, medicine lists and your family plan.</div>
-    <div><b>Check my drive</b>One double-click finds anything missing or damaged and says how to fix it.</div>
-    <div><b>One search for everything</b>Search the library, guides and PDFs from one box, with easy filters.</div>
-    <div><b>Printable guides</b>Short, checked task cards to print and keep with your supplies.</div>
-    <div><b>Help built in</b>A plain-language Help page, including what to do about security warnings.</div>
-    <div><b>Free and open content</b>Wikipedia, Stack Exchange, OpenStreetMap and US government guides, with full credits.</div>
-  </div>
-
-  <div class="choose">
-    <p><b>Not sure?</b> Choose <strong>Taper</strong>. It has the complete encyclopedia and works on every laptop.</p>
-    <p><b>Tight budget or a second kit?</b> <strong>Tealight</strong> covers the emergencies that matter most.</p>
-    <p><b>Want a faster drive and the most room for your own files?</b> <strong>Pillar</strong>.</p>
-  </div>
-  <h3 class="sec">Free on this site, or on a drive?</h3>
-  <div class="why">
-    <div class="free"><h4>Free here</h4>
-      <ul>
-        <li>All Candlebook <a href="/guides/">guides and checklists</a>, to read and print</li>
-        <li>Everything in our libraries is free, open content. If you have the time and know-how, you can download it yourself.</li>
-      </ul>
-    </div>
-    <div class="paid"><h4>What a drive adds</h4>
-      <ul>
-        <li><strong>The library itself, ready to go.</strong> About 100 to 330 GB, picked, checked for licenses and put together for you. Downloading it yourself takes hours, and you have to do it <em>before</em> the outage.</li>
-        <li><strong>Plug in and double-click.</strong> The software, maps, AI and launchers are set up and tested on Windows, Mac and Linux.</li>
-        <li><strong>A laptop that serves the whole house.</strong> Phones join over Wi-Fi and use the full library.</li>
-        <li><strong>Ask the library.</strong> An AI that answers from the library and shows its sources, all offline.</li>
-        <li><strong>A real person behind it.</strong> Every drive is built and tested by Bates Russell Creative, and has its own serial number.</li>
-      </ul>
-    </div>
-  </div>
-
-  <h3 class="sec" id="order">Order a drive</h3>
-  <section class="orderbox">
+  <section id="order" class="order-box" aria-labelledby="order-h">
     <div>
-      <h2>Order by request</h2>
-      <p>Online checkout is coming. For now, tell us which drive you want and where it ships. We'll email you the total with shipping and how to pay. Nothing is charged until you say yes.</p>
-      <p class="small">Ordering for a church, CERT team, school or neighborhood? Put the number of drives and the group's name in the notes and we'll quote a group order.</p>
-      <p class="small">Each drive is built, checked and given its own serial number before it ships, so allow a few days.</p>
+      <h2 id="order-h">Order by request</h2>
+      <p>Online checkout is coming. For now, tell us which drive you want and where it ships. We'll email you the total with shipping and how to pay. <strong>Nothing is charged until you say yes.</strong></p>
+      <p>Each drive is built, checked and given its own serial number before it ships, so allow a few days.</p>
+      <p>Ordering for a church, CERT team, school or neighborhood? Put the number of drives and the group's name in the notes and we'll quote a group order.</p>
     </div>
     <form class="oform" name="drive-order" method="POST" action="/drives/ordered.html" data-netlify="true" netlify-honeypot="company">
       <input type="hidden" name="form-name" value="drive-order">
@@ -249,12 +83,45 @@
       <label>Email <input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
       <label>Ship to ZIP code <input name="zip" required inputmode="numeric" pattern="[0-9]{5}" autocomplete="postal-code" placeholder="97062"></label>
       <label>Notes <textarea name="notes" rows="3" placeholder="Group order, gift, questions"></textarea></label>
-      <button type="submit">Send order request</button>
+      <button class="btn buy" type="submit">Send order request</button>
       <p class="fine">US shipping only for now. We use your details only for this order and never sell or share them.</p>
     </form>
   </section>
 
-  <h3 class="sec">Questions before you buy</h3>
+  <section id="included" aria-labelledby="inc-h">
+    <h2 id="inc-h">On every drive</h2>
+    <div class="facts">
+      <div><h3>Emergency guides</h3><p>Someone hurt, power out, safe water, earthquake, flood, heat and smoke, wildfire, winter storm, car, pets, family plan, laptop power, radio, and a medical and document sheet. Plus government guides from FEMA, EPA, USDA and the Army.</p></div>
+      <div><h3>The library</h3><p>Wikipedia, a medical encyclopedia, a chemistry encyclopedia, textbooks, a dictionary and travel guides.</p></div>
+      <div><h3>How-to and repair</h3><p>Answers on home repair, cars, electronics, gardening, cooking, the outdoors, ham radio and sustainable living, plus low-cost do-it-yourself solutions from Appropedia.</p></div>
+      <div><h3>Maps</h3><p>A street map of North America with town search, and topographic maps of the Portland area.</p></div>
+      <div><h3>Ask the library</h3><p>An offline AI that answers in plain words and shows the pages it used. Any laptop with 8 GB of memory runs the small one. A stronger one turns on by itself with 16 GB.</p></div>
+      <div><h3>Every phone in the house</h3><p>Double-click SHARE-WITH-PHONES and every phone on the laptop's Wi-Fi can use the library, with no internet.</p></div>
+      <div><h3>My Files</h3><p>A folder for your own copies of IDs, insurance cards, medicine lists and your family plan. Updates never touch it.</p></div>
+      <div><h3>One search, built-in help</h3><p>Search the library, guides and PDFs from one box. Check my drive finds anything missing or damaged and says how to fix it.</p></div>
+      <div><h3>Free and open content</h3><p>Wikipedia, Stack Exchange, OpenStreetMap and US government guides, with full credits. Nothing you read is sent anywhere.</p></div>
+    </div>
+  </section>
+
+  <section class="cmp two" aria-label="Free on this site, or on a drive">
+    <div><h2>Free here</h2>
+      <p>All Candlebook <a href="/guides/">guides and checklists</a>, to read and print.</p>
+      <p>Everything in our libraries is free, open content. If you have the time and know-how, you can download it yourself.</p>
+    </div>
+    <div class="best"><h2>What a drive adds</h2>
+      <p><strong>The library, ready to go.</strong> Picked, checked for licenses and put together for you. Downloading it yourself takes hours, and you have to do it <em>before</em> the outage.</p>
+      <p><strong>Plug in and double-click.</strong> The software, maps, AI and launchers are set up and tested on Windows, Mac and Linux.</p>
+      <p><strong>A real person behind it.</strong> Every drive is built and tested by Bates Russell Creative, and has its own serial number.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="upd-h">
+    <h2 id="upd-h">Keep it current: $20 a year</h2>
+    <p>Wikipedia, the how-to answers and our guides keep improving. With Candlebook Updates, your drive keeps up. Plug it in while you have internet, double-click Update in the drive's Tools folder, and it downloads the newest library and guides by itself. Nothing to mail back, and your drive keeps working the whole time.</p>
+    <p><strong>One update is included</strong> with every drive. Use it any time in the first year after you buy. <a href="/update/">How updating works</a>.</p>
+  </section>
+
+  <h2>Questions before you buy</h2>
   <div class="faq">
     <h3>Do I need a laptop?</h3><p>Yes. Candlebook runs on any Windows, Mac or Linux laptop. Once it is running, phones and tablets on the laptop's Wi-Fi can use it too. A Candlebook phone app (Android first) is on our roadmap.</p>
     <h3>Which AI will my laptop run?</h3><p>Candlebook picks for you. Laptops with 8 GB of memory get the small AI, 16 GB the stronger one, and 24 GB or more the largest (Taper and Pillar). Answers come from the library, with the pages they used.</p>
@@ -262,12 +129,10 @@
     <h3>Will it work in my area?</h3><p>The library and guides work anywhere. The street map covers North America with town search. Topographic maps cover the Portland area for now.</p>
   </div>
 
-  <h3 class="sec">Coming soon</h3>
   <section class="soon">
-    <span class="tag">Coming soon</span>
-    <h2>Chandelier: the solar-powered home library</h2>
-    <p class="lede2">Candlebook for the whole house, even when the grid is down. Chandelier is a small box that runs on sunlight, makes its own Wi-Fi network and serves the full Candlebook library to every phone, tablet and laptop in range. Nobody needs a laptop, an app or a password list. Join the Wi-Fi, open the browser, and the library is there.</p>
-    <div class="all">
+    <h2>Coming later: Chandelier, the solar-powered home library</h2>
+    <p class="lede">Candlebook for the whole house, even when the grid is down. Chandelier is a small box that runs on sunlight, makes its own Wi-Fi network and serves the full Candlebook library to every phone, tablet and laptop in range. Nobody needs a laptop, an app or a password list. Join the Wi-Fi, open the browser, and the library is there.</p>
+    <div class="facts">
       <div><b>Its own Wi-Fi network</b>Works with no internet and no router. Any device with a web browser can connect.</div>
       <div><b>Solar powered</b>A solar panel and battery keep it running through outages. It also plugs into the wall.</div>
       <div><b>The full Pillar library</b>Wikipedia, how-to and repair answers, medical information, maps and Candlebook guides.</div>
@@ -282,18 +147,17 @@
       <label for="cw-email"><b>Tell me when Chandelier is ready</b></label>
       <div class="row">
         <input id="cw-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
-        <button type="submit">Notify me</button>
+        <button class="btn buy" type="submit">Notify me</button>
       </div>
       <label class="opt"><input type="checkbox" name="beta" value="yes"> I'd like to help test an early one</label>
       <p class="fine">We'll only email you about Chandelier, and you can ask us to remove your address at any time. No spam, and we never sell or share it.</p>
     </form>
   </section>
 
+  <p class="fine">AI answers can be wrong: check important answers against the sources it shows. Library sizes are approximate and can change between releases. Prices are in US dollars; shipping is by USPS Ground Advantage within the US. Content comes from free and open projects under their own licenses; credits are on every drive.</p>
+</div>
 </main>
-
-<footer class="wrap">
-  Candlebook is general information, not professional medical, legal or electrical advice, and it does not replace 911. AI answers can be wrong: check important answers against the sources it shows. Library sizes are approximate and can change between releases. Prices are in US dollars; shipping is by USPS Ground Advantage within the US. Content comes from free and open projects under their own licenses; credits are on every drive. Bates Russell Creative LLC.
-</footer>
+<!--FOOTER-->
 <script>
 // When Stripe is set up, put each drive's Payment Link here and the Order buttons go straight to checkout.
 var PAY_LINKS = { Tealight: '', Taper: '', Pillar: '' };
