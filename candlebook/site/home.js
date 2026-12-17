@@ -1,26 +1,49 @@
-// © 2026 William Russell / Bates Russell Creative LLC. Home page: light switch, rain, scroll. The page works without it.
+// © 2026 William Russell / Bates Russell Creative LLC. Home page: light switch, steps, sample index, rain, sunrise. The page works without it.
 (() => {
   const $ = (s) => document.querySelector(s);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const phone = matchMedia('(max-width:820px)');
 
-  // Light switch: the second picture is only fetched when someone reaches for the switch
-  const top = $('#top'), btn = $('.switch'), town = $('.lit-town');
-  const fetchTown = () => { const u = phone.matches ? town.dataset.phone : town.dataset.wide; if (town.getAttribute('src') !== u) town.src = u; };
+  document.body.classList.add('js');
+
+  // Light switch: the dark picture is fetched when the window is near, so the switch answers at once
+  const room = $('#outage'), btn = $('.switch'), dark = $('.fill.dark'), told = $('.told');
+  const fetchDark = () => { const u = phone.matches ? dark.dataset.phone : dark.dataset.wide; if (dark.getAttribute('src') !== u) dark.src = u; };
   btn.hidden = false;
-  for (const e of ['pointerenter', 'focus', 'touchstart']) btn.addEventListener(e, fetchTown, { passive: true });
-  phone.addEventListener('change', () => { if (town.hasAttribute('src')) fetchTown(); });
+  new IntersectionObserver((es, ob) => { if (es.some((e) => e.isIntersecting)) { fetchDark(); ob.disconnect(); } }, { rootMargin: '600px' }).observe(room);
+  phone.addEventListener('change', () => { if (dark.hasAttribute('src')) fetchDark(); });
   btn.addEventListener('click', () => {
-    fetchTown();
-    const on = top.dataset.power !== 'on';
-    top.dataset.power = on ? 'on' : 'off';
-    btn.querySelector('.say').textContent = on ? 'Turn the power off' : 'Turn the power back on';
+    fetchDark();
+    const off = room.dataset.power === 'on';
+    room.dataset.power = off ? 'off' : 'on';
+    btn.querySelector('.say').textContent = off ? 'Turn the power back on' : 'Turn the power off';
+    $('.try').textContent = off ? 'Now open a book.' : 'Try it: turn the power off, then open a book.';
+    told.textContent = off ? 'The lights are out. Candlebook is still here.' : '';
   });
-  btn.removeAttribute('aria-pressed'); // the words on the button already change
+
+  // How it works: three steps, one at a time. Arrow keys move between them.
+  const tabs = [...document.querySelectorAll('.tabs button')], panels = [...document.querySelectorAll('.panel')];
+  $('.tabs').setAttribute('role', 'tablist'); $('.tabs').setAttribute('aria-label', 'How it works, step by step');
+  const pick = (n, focus) => tabs.forEach((t, i) => { const on = i === n; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[i].hidden = !on; if (on && focus) t.focus(); });
+  tabs.forEach((t, i) => {
+    t.setAttribute('role', 'tab'); panels[i].setAttribute('role', 'tabpanel'); panels[i].setAttribute('aria-labelledby', t.id); panels[i].tabIndex = 0;
+    t.addEventListener('click', () => pick(i));
+    t.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); } });
+  });
+  pick(0);
+
+  // Sample index: filters the six examples on this page and nothing else
+  const q = $('#q'), hits = [...document.querySelectorAll('.hits li')], count = $('.count');
+  const search = () => {
+    const words = q.value.toLowerCase().split(/[^a-z0-9']+/).filter((w) => w.length > 1 && !['the', 'is', 'my', 'how', 'do', 'to', 'in', 'of', 'what', 'an'].includes(w)).map((w) => w.length > 4 ? w.replace(/(ing|s)$/, '') : w); let n = 0;
+    for (const li of hits) { const t = (li.dataset.words + ' ' + li.textContent).toLowerCase(); li.hidden = !words.every((w) => t.includes(w)); n += !li.hidden; }
+    count.textContent = !q.value.trim() ? '' : n ? `${n} of 6 examples` : 'Not in these six examples. Try water, car or bleeding, or open all the free guides.';
+  };
+  q.addEventListener('input', search); search();
 
   // Anyone bothered by the movement can stop it, and the choice is remembered
   const calm = $('.calm'); let paused = false;
-  const setCalm = (v) => { paused = v; document.body.classList.toggle('stilled', v); if (v) document.querySelectorAll('.pic,.second,.dawn').forEach((e) => e.style.removeProperty('--p')); calm.textContent = v ? 'Start the storm' : 'Pause the storm'; };
+  const setCalm = (v) => { paused = v; document.body.classList.toggle('stilled', v); if (v) document.querySelectorAll('.dawn').forEach((e) => e.style.removeProperty('--p')); calm.textContent = v ? 'Start the rain' : 'Pause the rain'; };
   try { if (localStorage.getItem('calm') === '1') setCalm(true); } catch (e) { /* private window */ }
   calm.hidden = false;
   calm.addEventListener('click', () => { setCalm(!paused); try { localStorage.setItem('calm', paused ? '1' : '0'); } catch (e) { /* private window */ } });
@@ -31,8 +54,7 @@
   const streak = () => ({ x: rnd() * 1.2 - 0.1, y: rnd(), v: 0.016 + rnd() * 0.014, l: 0.035 + rnd() * 0.05, o: 0.1 + rnd() * 0.2 });
   const drop = () => ({ x: rnd(), y: rnd(), v: 0.0006 + rnd() * 0.0016, o: 0.5 + rnd() * 0.4, r: 1.3 + rnd() * 1.7, w: rnd() * 6 });
   const panes = [
-    { c: $('#rain'), n: [150, 90], floor: [74, 81], cut: true },
-    { c: $('#rain2'), n: [60, 60], floor: [54, 54] }
+    { c: $('#rain'), n: [150, 90], floor: [74, 81], cut: true }
   ].map((p) => ({ ...p, st: Array.from({ length: p.n[+phone.matches] }, streak), dr: Array.from({ length: Math.round(p.n[+phone.matches] / 9) }, drop) }));
   function draw (R) {
     const c = R.c, w = c.clientWidth, h = c.clientHeight, ph = phone.matches; if (!w || !h) return;
@@ -56,8 +78,8 @@
     const [cx, cy, cw] = ph ? [44, 43, 12] : [66, 33, 4.5]; g.clearRect(cx / 100 * W, cy / 100 * H, cw / 100 * W, H);
   }
 
-  // Photos drift, the flashlight beam moves and the sun comes up as you scroll
-  const blocks = [...document.querySelectorAll('.pic,.second,.dawn')].map((e) => ({ e, dawn: e.matches('.dawn') }));
+  // The sun comes up as you reach the end
+  const blocks = [...document.querySelectorAll('.dawn')].map((e) => ({ e, dawn: true }));
   function scroll () {
     const vh = innerHeight;
     for (const b of blocks) {

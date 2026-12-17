@@ -23,7 +23,7 @@ function withHeader (html, current) {
 }
 function write (file, html, current) { fs.writeFileSync(path.join(out, file), withHeader(html, current)); }
 
-for (const f of ['site.css', 'home.css', 'drives.css', 'home.js']) fs.copyFileSync(path.join(site, f), path.join(out, f));
+for (const f of ['site.css', 'home.css', 'drives.css', 'home.js', 'site.js']) fs.copyFileSync(path.join(site, f), path.join(out, f));
 for (const d of ['img', 'fonts', 'icons']) fs.cpSync(path.join(site, d), path.join(out, d), { recursive: true });
 fs.copyFileSync(path.join(site, 'icons', 'favicon.ico'), path.join(out, 'favicon.ico'));
 write('index.html', fs.readFileSync(path.join(site, 'index.html'), 'utf8'), 'home');
