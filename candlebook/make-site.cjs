@@ -13,20 +13,25 @@ fs.rmSync(out, { recursive: true, force: true });
 for (const d of ['reader', 'guides', 'open', 'drives', 'update', 'start']) fs.mkdirSync(path.join(out, d), { recursive: true });
 
 const header = fs.readFileSync(path.join(site, 'header.html'), 'utf8');
+// Browser tab and home screen icons, added to every page this script writes
+const icons = '<link rel="icon" href="/favicon.ico" sizes="32x32">\n<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">\n';
+const withIcons = (html) => html.replace('</head>', icons + '</head>');
 function withHeader (html, current) {
   const h = header.replace(`data-nav="${current}"`, `data-nav="${current}" aria-current="page"`);
-  return html.replace(/<!--HEADER:[a-z]+-->/, h);
+  return withIcons(html).replace(/<!--HEADER:[a-z]+-->/, h);
 }
 function write (file, html, current) { fs.writeFileSync(path.join(out, file), withHeader(html, current)); }
 
-fs.copyFileSync(path.join(site, 'site.css'), path.join(out, 'site.css'));
+for (const f of ['site.css', 'home.css', 'home.js']) fs.copyFileSync(path.join(site, f), path.join(out, f));
+for (const d of ['img', 'fonts', 'icons']) fs.cpSync(path.join(site, d), path.join(out, d), { recursive: true });
+fs.copyFileSync(path.join(site, 'icons', 'favicon.ico'), path.join(out, 'favicon.ico'));
 write('index.html', fs.readFileSync(path.join(site, 'index.html'), 'utf8'), 'home');
 write('open/index.html', fs.readFileSync(path.join(site, 'open.html'), 'utf8'), 'open');
 write('update/index.html', fs.readFileSync(path.join(site, 'update.html'), 'utf8'), 'update');
 write('start/index.html', fs.readFileSync(path.join(site, 'start.html'), 'utf8'), 'start');
 write('drives/index.html', fs.readFileSync('candlebook/drives.html', 'utf8'), 'drives');
-fs.copyFileSync('candlebook/thanks.html', path.join(out, 'drives', 'thanks.html'));
-fs.copyFileSync('candlebook/ordered.html', path.join(out, 'drives', 'ordered.html'));
+fs.writeFileSync(path.join(out, 'drives', 'thanks.html'), withIcons(fs.readFileSync('candlebook/thanks.html', 'utf8')));
+fs.writeFileSync(path.join(out, 'drives', 'ordered.html'), withIcons(fs.readFileSync('candlebook/ordered.html', 'utf8')));
 
 // Guides: the same task cards the Reader carries, with the site header and a link back to the guide list
 fs.copyFileSync('www/candlebook/candlebook.css', path.join(out, 'candlebook.css'));

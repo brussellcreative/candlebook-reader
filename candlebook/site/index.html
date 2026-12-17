@@ -2,81 +2,74 @@
 <!-- © 2026 William Russell / Bates Russell Creative LLC. All rights reserved. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14202B"><title>Candlebook: The Outage Handbook</title>
-<meta name="description" content="What to do when the power or internet is out: free emergency guides, plus Candlebook drives that put a whole offline library in your kit.">
+<meta name="description" content="Emergency answers when the power or internet is out: free safety guides, plus Candlebook drives that put a whole offline library in your kit.">
 <link rel="stylesheet" href="/site.css">
-<style>
-  .hero{ background:var(--navy); color:var(--cream); padding:26px 0 40px; }
-  .hero h1{ font-size:clamp(1.7em,5vw,2.5em); line-height:1.12; margin:0 0 8px; }
-  .hero p{ color:#D9D4C8; margin:0; max-width:40rem; }
-  .now{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:-24px; }
-  .now a{ display:flex; flex-direction:column; gap:2px; text-decoration:none; color:var(--ink); background:var(--card); border:2px solid var(--orange); border-radius:16px; padding:14px; min-height:92px; box-shadow:0 4px 14px rgba(20,32,43,.08); }
-  .now a.red{ border-color:#DC2626; } .now b{ font-size:1.05em; } .now span{ font-size:.82em; color:var(--quiet); }
-  @media (max-width:720px){ .now{ grid-template-columns:repeat(2,1fr); } }
-  h2.sec{ font-size:.85em; text-transform:uppercase; letter-spacing:.07em; color:var(--quiet); margin:34px 0 10px; }
-  .paths{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-  .path{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; display:flex; flex-direction:column; }
-  .path .ic{ width:44px; height:44px; border-radius:12px; display:grid; place-items:center; font-weight:800; font-size:1.2em; margin-bottom:10px; }
-  .path h3{ margin:0 0 4px; font-size:1.25em; } .path p{ margin:0 0 14px; color:#2E3A44; font-size:.95em; }
-  .path .who{ font-size:.8em; text-transform:uppercase; letter-spacing:.06em; color:var(--quiet); font-weight:700; margin-bottom:2px; }
-  .path a.btn{ margin-top:auto; display:block; text-align:center; text-decoration:none; font-weight:700; padding:12px; border-radius:12px; background:var(--navy); color:var(--cream); }
-  .path.buy{ border:2px solid var(--orange); } .path.buy a.btn{ background:var(--orange); color:var(--navy); }
-  @media (max-width:820px){ .paths{ grid-template-columns:1fr; } }
-  .what{ display:grid; grid-template-columns:1.2fr 1fr; gap:18px; align-items:start; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; }
-  .what h3{ margin:0 0 6px; } .what p{ margin:0 0 10px; } .what ul{ margin:0; padding-left:20px; } .what li{ margin:5px 0; }
-  @media (max-width:820px){ .what{ grid-template-columns:1fr; } }
-</style></head>
-<body>
+<link rel="stylesheet" href="/home.css">
+</head>
+<body class="home">
 <!--HEADER:home-->
-<section class="hero"><div class="wrap">
-  <h1>Ready when the internet isn't.</h1>
-  <p>Power out, cell towers down, or a storm on the way? Start with these. They're free, they work on your phone, and you can print them.</p>
-</div></section>
-<main class="wrap">
-  <div class="now">
-    <a class="red" href="/guides/someone-hurt.html"><b>Someone is hurt</b><span>CPR, bleeding, cold injuries</span></a>
-    <a href="/guides/power-outage.html"><b>Power is out</b><span>The first 72 hours</span></a>
-    <a href="/guides/water.html"><b>Need safe water</b><span>Boil and bleach table</span></a>
-    <a href="/guides/wildfire-evacuation.html"><b>Leave now?</b><span>Evacuation levels</span></a>
+<div class="top" id="top" data-power="off">
+  <div class="copy">
+    <h1>Emergency answers when the internet is out.</h1>
+    <p><strong>Ready when the internet isn't.</strong> Power out, cell towers down, or a storm on the way? Start with these. They're free, they work on your phone, and you can print them.</p>
   </div>
-
-  <h2 class="sec">Three ways to use Candlebook</h2>
-  <div class="paths">
-    <div class="path">
-      <span class="ic" style="background:#FEE2E2;color:#B91C1C">!</span>
-      <div class="who">Everyone, free</div>
-      <h3>Safety guides</h3>
-      <p>Short, checked guides for earthquakes, floods, smoke, power outages, first aid and more. Read them here, or print them for your kit before you need them.</p>
-      <a class="btn" href="/guides/">See all guides</a>
-    </div>
-    <div class="path">
-      <span class="ic" style="background:#E0F2FE;color:#0369A1">&#8615;</span>
-      <div class="who">Have a Candlebook drive?</div>
-      <h3>Open my drive</h3>
-      <p>Plug it into a laptop and double-click. Phones and tablets join the laptop over Wi-Fi, even with no internet.</p>
-      <a class="btn" href="/open/">How to open your drive</a>
-    </div>
-    <div class="path buy">
-      <span class="ic" style="background:#FFEDD5;color:#C2410C">+</span>
-      <div class="who">Be ready before it happens</div>
-      <h3>Get a drive</h3>
-      <p>A USB drive with Wikipedia, medical and repair answers, maps, these guides and an offline AI. Plug it into any laptop. No internet needed.</p>
-      <a class="btn" href="/drives/">Compare drives, from $69</a>
-    </div>
+  <!-- The book stack is the menu. Positions (percent of the picture) come from the 3D scene: --l/t/w/h wide, --pl/pt/pw/ph phone. -->
+  <div class="stage">
+    <picture><source media="(max-width:820px)" srcset="/img/phone-off.webp"><img class="fill" src="/img/hero-off.webp" alt="A candle burning on a stack of five cloth-bound books beside a rain-covered window. The town outside is dark." fetchpriority="high"></picture>
+    <img class="fill lit-town" alt="" data-wide="/img/hero-on.webp" data-phone="/img/phone-on.webp">
+    <span class="sky" aria-hidden="true"></span>
+    <canvas class="fill" id="rain" aria-hidden="true"></canvas>
+    <span class="scrim" aria-hidden="true"></span><span class="warm" aria-hidden="true"></span>
+    <span class="flame" aria-hidden="true"><i class="halo"></i><i class="f1"></i><i class="f2"></i><i class="f3"></i></span>
+    <nav aria-label="Emergency guides">
+      <a class="bk" href="/guides/someone-hurt.html" style="--c:#FFE3A6;--i:0;--l:51.5;--t:52.08;--w:34.99;--h:7.64;--pl:11.13;--pt:55.03;--pw:79.22;--ph:7.68"><span class="slide" aria-hidden="true"></span><span class="label"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-38 24 24)"><rect x="3" y="15" width="42" height="18" rx="9" fill="#FFE3A6"/><rect x="16" y="15" width="16" height="18" fill="#3a1c14"/><g fill="#FFE3A6"><circle cx="21" cy="21" r="1.7"/><circle cx="27" cy="21" r="1.7"/><circle cx="21" cy="27" r="1.7"/><circle cx="27" cy="27" r="1.7"/></g></g></svg><span class="words"><b>Someone is hurt</b><span>CPR, bleeding, cold injuries</span></span></span></a>
+      <a class="bk" href="/guides/power-outage.html" style="--c:#FFD2A1;--i:1;--l:47.4;--t:59.75;--w:39.98;--h:7.63;--pl:7.12;--pt:62.73;--pw:82.84;--ph:7.68"><span class="slide" aria-hidden="true"></span><span class="label"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4a15 15 0 0 0-8.5 27.3c1.6 1.2 2.5 2.7 2.5 4.7h12c0-2 .9-3.5 2.5-4.7A15 15 0 0 0 24 4z" fill="#FFD2A1"/><rect x="18" y="38" width="12" height="3" rx="1.5" fill="#FFD2A1"/><rect x="20" y="42.5" width="8" height="3" rx="1.5" fill="#FFD2A1"/><path d="M8 6 40 40" stroke="#3a1c14" stroke-width="7"/><path d="M7 5 41 41" stroke="#FFD2A1" stroke-width="3" stroke-linecap="round"/></svg><span class="words"><b>Power is out</b><span>The first 72 hours</span></span></span></a>
+      <a class="bk" href="/guides/water.html" style="--c:#FFE3A6;--i:2;--l:46.9;--t:67.42;--w:44.96;--h:7.63;--pl:7.99;--pt:70.44;--pw:86.47;--ph:7.67"><span class="slide" aria-hidden="true"></span><span class="label"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3c8 10.5 13.5 17.5 13.5 25.5a13.5 13.5 0 0 1-27 0C10.5 20.5 16 13.5 24 3z" fill="#FFE3A6"/><path d="M17 29a7.5 7.5 0 0 0 6.5 7.5" stroke="#3a1c14" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="words"><b>Need safe water</b><span>Boil and bleach table</span></span></span></a>
+      <a class="bk" href="/guides/wildfire-evacuation.html" style="--c:#FFE3A6;--i:3;--l:43.11;--t:75.09;--w:49.94;--h:7.63;--pl:4.36;--pt:78.13;--pw:90.09;--ph:7.67"><span class="slide" aria-hidden="true"></span><span class="label"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 23 18 9l15 14v3h-3v15H6V26H3z" fill="#FFE3A6"/><rect x="14" y="28" width="8" height="13" fill="#3a1c14"/><path d="M25 34.5h17m-6-6 6 6-6 6" stroke="#3a1c14" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M25 34.5h17m-6-6 6 6-6 6" stroke="#FFE3A6" stroke-width="3.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="words"><b>Leave now?</b><span>Evacuation levels</span></span></span></a>
+      <a class="bk" href="/guides/" style="--c:#FFF6E0;--i:4;--l:41.01;--t:82.75;--w:54.92;--h:7.62;--pl:3.16;--pt:85.82;--pw:93.7;--ph:7.66"><span class="slide" aria-hidden="true"></span><span class="label"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 11C18 6 10 6 4 8v30c6-2 14-2 20 3 6-5 14-5 20-3V8c-6-2-14-2-20 3z" fill="#FFF6E0"/><path d="M24 12v28" stroke="#7A5210" stroke-width="3"/></svg><span class="words"><b>All the safety guides</b><span>Read here or print for your kit</span></span></span></a>
+    </nav>
   </div>
+  <button type="button" class="switch" aria-pressed="false" hidden><span class="plate" aria-hidden="true"><span></span></span><span class="say">Turn the power back on</span></button>
+</div>
+<main>
+  <section class="why"><h2><span>A candle for when the lights go out.</span> <span>A book for when the internet does.</span></h2></section>
 
-  <h2 class="sec">What is Candlebook?</h2>
-  <div class="what">
-    <div>
-      <h3>The internet goes dark. Your knowledge doesn't.</h3>
-      <p>We look everything up online, until we can't. Storms, wildfires, earthquakes and outages take the internet down right when people need answers most.</p>
-      <p>Candlebook keeps those answers within reach: free guides on this site, and drives that carry a whole library you can use with no signal at all.</p>
+  <section class="row">
+    <div class="pic"><div class="cam"><img src="/img/photo-wrap.webp" alt="Hands wrapping clean gauze around a forearm by lantern light, with a Candlebook first aid guide open on a laptop." width="1200" height="800" loading="lazy" decoding="async"></div><span class="beam" aria-hidden="true"></span></div>
+    <div class="side"><h2>Safety guides, free for everyone</h2><p>Short, checked guides for earthquakes, floods, smoke, power outages, first aid and more. Read them here, or print them for your kit before you need them.</p><a class="btn" href="/guides/">See all guides</a></div>
+    <div class="second"><div class="pic"><div class="cam"><img src="/img/photo-water.webp" alt="Hands filling a clear water jug at a kitchen sink in the dark." width="1200" height="800" loading="lazy" decoding="async"></div><span class="beam" aria-hidden="true"></span></div></div>
+  </section>
+
+  <section class="row flip">
+    <div class="pic"><div class="cam"><img src="/img/photo-plug.webp" alt="Hands plugging a black USB drive into the side of a laptop by flashlight." width="1200" height="800" loading="lazy" decoding="async"></div><span class="beam" aria-hidden="true"></span></div>
+    <div class="side"><h2>Open my drive</h2><p>Plug it into a laptop and double-click. Phones and tablets join the laptop over <span style="white-space:nowrap">Wi-Fi</span>, even with no internet.</p><a class="btn" href="/open/">How to open your drive</a></div>
+    <div class="second"><div class="pic"><div class="cam"><picture><source media="(max-width:820px)" srcset="/img/photo-share-m.webp"><img src="/img/photo-share.webp" alt="Three people holding phones around one laptop in a dark living room, all showing Candlebook guides." width="1200" height="800" loading="lazy" decoding="async"></picture></div><span class="beam" aria-hidden="true"></span></div></div>
+  </section>
+
+  <section class="get">
+    <div class="pitch"><h2>Get a drive before it happens</h2><p>A USB drive with Wikipedia, medical and repair answers, maps, these guides and an offline AI. Plug it into any laptop. No internet needed.</p><a class="btn buy" href="/drives/">Compare drives, from $69</a></div>
+    <div class="pic wide"><div class="cam"><img src="/img/drives.webp" alt="Three lit candles, short, tall and wide, each with a USB drive in front of it." width="1200" height="735" loading="lazy" decoding="async"><canvas id="rain2" aria-hidden="true"></canvas><i class="halo" style="--x:22%;--y:62%;--s:34%"></i><i class="halo" style="--x:50%;--y:30%;--s:38%"></i><i class="halo" style="--x:78.5%;--y:43%;--s:40%"></i></div></div>
+    <ul class="tiers"><li><b>Tealight</b>128 GB, $69</li><li><b>Taper</b>256 GB, $119</li><li><b>Pillar</b>1 TB, $199</li></ul>
+  </section>
+
+  <section class="dawn">
+    <div class="sunrise">
+      <picture><source media="(max-width:820px)" srcset="/img/phone-off.webp"><img class="fill" src="/img/hero-off.webp" alt="" loading="lazy"></picture>
+      <picture><source media="(max-width:820px)" srcset="/img/phone-dawn.webp"><img class="fill morning" src="/img/hero-dawn.webp" alt="The same window at sunrise. The storm has passed and the candle is out." loading="lazy"></picture>
+      <span class="smoke" aria-hidden="true"></span>
     </div>
+    <h2>The internet goes dark. Your knowledge doesn't.</h2>
+  </section>
+
+  <section class="what">
+    <div><p>We look everything up online, until we can't. Storms, wildfires, earthquakes and outages take the internet down right when people need answers most.</p><p>Candlebook keeps those answers within reach: free guides on this site, and drives that carry a whole library you can use with no signal at all.</p></div>
     <ul>
       <li><strong>Plan ahead:</strong> fill in a <a href="/guides/family-plan.html">family emergency plan</a> and print the guides.</li>
       <li><strong>Phones and tablets:</strong> share a Candlebook drive from one laptop, so every phone in the house can use it over Wi-Fi, even with no internet.</li>
       <li><strong>Households:</strong> a <a href="/drives/">Candlebook drive</a> turns any laptop into an offline library for the whole house.</li>
     </ul>
-  </div>
+  </section>
 </main>
-<footer class="site-foot wrap">Candlebook is general information, not professional medical, legal or electrical advice, and it does not replace 911. If you can reach emergency services, call them first. Bates Russell Creative LLC.</footer>
+<footer class="foot"><p>Candlebook is general information, not professional medical, legal or electrical advice, and it does not replace 911. If you can reach emergency services, call them first. Bates Russell Creative LLC. Some images on this page are AI-generated.</p></footer>
+<script src="/home.js" defer></script>
 </body></html>
