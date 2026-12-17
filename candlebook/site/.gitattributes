@@ -1,0 +1,6 @@
+# Pictures, fonts and icons are binary: never change their line endings
+*.webp binary
+*.woff2 binary
+*.png binary
+*.ico binary
+*.jpg binary
