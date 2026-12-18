@@ -35,6 +35,34 @@
       "codeHash": "fdfe3ab5b3c0ec648ba8e8db454ba7fb4a2f800e0e655eefc20c72af66afb3d5",
       "soldAt": null,
       "note": "family tester"
+    },
+    {
+      "serial": "GD-2027.1-0006",
+      "tier": "essentials",
+      "codeHash": "35e7f3ae24097f7a6646da1a9cbde21dcdff2874cd0ef72641720e0263173751",
+      "soldAt": null,
+      "note": "family tester"
+    },
+    {
+      "serial": "GD-2027.1-0007",
+      "tier": "essentials",
+      "codeHash": "5cbdd346f14f24d040abf5477f2125203f22efd5504cf9b470f9dd95da7b2dfc",
+      "soldAt": null,
+      "note": "family tester"
+    },
+    {
+      "serial": "GD-2027.1-0008",
+      "tier": "essentials",
+      "codeHash": "d5b8fda2515a217fefac7d50947acb26e104831da714c89df26a226307743761",
+      "soldAt": null,
+      "note": "family tester"
+    },
+    {
+      "serial": "GD-2027.1-0009",
+      "tier": "essentials",
+      "codeHash": "07676746658306d27ea30b628179721d36e8ba4e9bc09a55ff48a7a1ae33614f",
+      "soldAt": null,
+      "note": "family tester"
     }
   ]
 }
