@@ -74,7 +74,7 @@ code{ font:.9em ui-monospace,Menlo,Consolas,monospace; background:color-mix(in s
 @media (min-width:1060px){ .guide:not(.shelf){ display:grid; grid-template-columns:minmax(0,780px) minmax(0,1fr); column-gap:56px; } .guide:not(.shelf)>*{ grid-column:1; min-width:0; } .guide>.jump{ grid-column:2; grid-row:1/span 200; align-self:start; position:sticky; top:0; border:0; padding-top:20px; } .guide>.jump p{ font:700 23px/1.1 var(--slab); } .guide>.jump a{ border-top:1px solid var(--line); padding:8px 0; text-decoration:none; } .guide>.jump a:hover{ text-decoration:underline; } }
 .leaf .cover .wrap{ padding-top:clamp(18px,3vw,38px); padding-bottom:clamp(20px,3vw,36px); }
 .guide h2{ font-size:clamp(26px,3vw,34px); margin:38px 0 10px; }
-.dg{ margin:22px 0; max-width:460px; } .dg svg{ display:block; width:100%; height:auto; } .dg figcaption{ font-size:16px; margin-top:6px; } @media (max-width:440px){ html body.leaf .guide td:first-child{ min-width:88px; hyphens:manual; overflow-wrap:break-word; } }
+.dg{ margin:22px 0; max-width:460px; } .dg svg{ display:block; width:100%; height:auto; } .dg figcaption{ font-size:16px; margin-top:6px; } 
 .jump{ border-bottom:3px solid var(--ink); padding:18px 0 14px; } .jump p{ margin:0 0 4px; font-weight:700; } .jump ul{ list-style:none; padding:0; margin:0; } .jump li{ margin:0; } .jump a{ display:flex; align-items:center; min-height:40px; line-height:1.25; padding:4px 0; }
 html body.leaf .guide .warn{ border-left:6px solid var(--orange)!important; border-radius:0; background:color-mix(in srgb,var(--orange) 12%,var(--paper))!important; padding:14px 18px; margin:22px 0 0; }
 html body.leaf{ max-width:none; padding:0!important; margin:0; font-family:var(--body)!important; background:var(--paper)!important; color:var(--ink)!important; } html body.leaf h1{ font-size:clamp(36px,5.4vw,68px); letter-spacing:-.01em; } html body.leaf h2{ font-size:clamp(26px,3vw,34px); }
@@ -107,3 +107,5 @@ html body.leaf .shelf li a[href="wildfire-evacuation.html"],html body.leaf .shel
 }
 @media (prefers-reduced-motion:reduce){ *{ transition:none!important; } }
 @media print{ .site,.noprint,.foot,.edges,.jump{ display:none!important; } html body,html body.leaf{ background:#fff!important; color:#000!important; font-size:12pt; } .cover{ background:none!important; color:#000; } .cover::before,.cover::after{ display:none; } .cover .wrap,.guide{ padding:0; max-width:none; } .cover h1,html body.leaf h1{ font-size:24pt; } html body.leaf .cover .meta{ color:#333; } .cover img{ display:none!important; } }
+/* Phones: table words stay whole */
+@media (max-width:440px){ html body.leaf .guide th,html body.leaf .guide td{ overflow-wrap:break-word; hyphens:manual; padding:8px 6px; font-size:15px; } }
