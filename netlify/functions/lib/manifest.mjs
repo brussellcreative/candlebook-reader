@@ -10,12 +10,15 @@ const COMMON = [
   'gardening.stackexchange.com_en_all', 'ham.stackexchange.com_en_all', 'mechanics.stackexchange.com_en_all',
   'outdoors.stackexchange.com_en_all', 'sustainability.stackexchange.com_en_all',
   'openstreetmap-wiki_en_all_maxi', 'wikibooks_en_all_maxi',
-  'wikipedia_en_chemistry_maxi', 'wikipedia_en_medicine_nopic',
+  'wikipedia_en_medicine_nopic',
   'wikivoyage_en_all_nopic', 'wiktionary_en_all_nopic'
 ];
 // Library files no longer carried (his decision December 6: no-picture WikiMed and Wikivoyage on every tier,
 // for license safety). The drive updater removes these after the replacements are in place.
-export const RETIRED = ['wikipedia_en_medicine_maxi', 'wikivoyage_en_all_maxi'];
+// Chemistry (his decision December 23): both chemistry encyclopedias are dropped because 632 images had no
+// matched license.
+export const RETIRED = ['wikipedia_en_medicine_maxi', 'wikivoyage_en_all_maxi',
+  'wikipedia_en_chemistry_maxi', 'candlebook_chemistry_en'];
 export const TIERS = {
   essentials: [...COMMON, 'wikipedia_en_all_mini'],
   complete: [...COMMON, 'wikipedia_en_all_nopic']
@@ -54,7 +57,7 @@ export async function manifest (tier) {
   const stems = TIERS[tier];
   if (!stems) throw new Error('unknown tier');
   const cache = getStore('candle-cache');
-  const hit = await cache.get('manifest-v2-' + tier, { type: 'json' });
+  const hit = await cache.get('manifest-v3-' + tier, { type: 'json' });
   if (hit && Date.now() - Date.parse(hit.generatedAt) < 12 * 3600 * 1000) return hit;
   const books = [];
   const problems = [];
@@ -62,6 +65,6 @@ export async function manifest (tier) {
     try { books.push(await resolve(stem)); } catch (e) { problems.push(String(e.message || e)); }
   }
   const m = { tier, generatedAt: new Date().toISOString(), books, retired: RETIRED, problems, guides: '/updates/guides.json' };
-  if (books.length) await cache.setJSON('manifest-v2-' + tier, m);
+  if (books.length) await cache.setJSON('manifest-v3-' + tier, m);
   return m;
 }
