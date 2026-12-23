@@ -129,6 +129,7 @@ const precacheFiles = [
     'www/candlebook/guides/car-wont-start.html', // Candlebook
     'www/candlebook/guides/earthquake.html', // Candlebook
     'www/candlebook/guides/family-plan.html', // Candlebook
+    'www/candlebook/guides/stock-up.html', // Candlebook
     'www/candlebook/guides/flood.html', // Candlebook
     'www/candlebook/guides/heat-and-smoke.html', // Candlebook
     'www/candlebook/guides/index.html', // Candlebook
