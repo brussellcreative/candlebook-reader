@@ -133,6 +133,8 @@ const precacheFiles = [
     'www/candlebook/guides/heat-and-smoke.html', // Candlebook
     'www/candlebook/guides/index.html', // Candlebook
     'www/candlebook/guides/never-mix.html', // Candlebook
+    'www/candlebook/guides/strong-chemicals.html', // Candlebook
+    'www/candlebook/guides/medicine-storage.html', // Candlebook
     'www/candlebook/guides/soap.html', // Candlebook
     'www/candlebook/guides/render-fat.html', // Candlebook
     'www/candlebook/guides/wood-ash-potash.html', // Candlebook

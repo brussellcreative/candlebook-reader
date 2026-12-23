@@ -39,7 +39,7 @@ write('drives/ordered.html', fs.readFileSync('candlebook/ordered.html', 'utf8'),
 fs.copyFileSync('www/candlebook/candlebook.css', path.join(out, 'candlebook.css'));
 const gdir = 'www/candlebook/guides';
 const cloth = { // guides not listed here get the ochre of the "All the safety guides" book
-  red: ['someone-hurt', 'never-mix', 'plants-that-harm', 'rehydration-drink', 'medicine-basics'],
+  red: ['someone-hurt', 'never-mix', 'plants-that-harm', 'rehydration-drink', 'medicine-basics', 'medicine-storage', 'strong-chemicals'],
   blue: ['power-outage', 'power-plan', 'radio'],
   teal: ['water', 'flood', 'bleach', 'water-filter', 'how-soap-works', 'soap', 'render-fat', 'washing-soda', 'household-acids', 'wood-ash-potash'],
   green: ['wildfire-evacuation', 'heat-and-smoke', 'winter-storm', 'earthquake', 'car-wont-start', 'plants-that-help']
