@@ -132,6 +132,24 @@ const precacheFiles = [
     'www/candlebook/guides/flood.html', // Candlebook
     'www/candlebook/guides/heat-and-smoke.html', // Candlebook
     'www/candlebook/guides/index.html', // Candlebook
+    'www/candlebook/guides/never-mix.html', // Candlebook
+    'www/candlebook/guides/strong-chemicals.html', // Candlebook
+    'www/candlebook/guides/medicine-storage.html', // Candlebook
+    'www/candlebook/guides/soap.html', // Candlebook
+    'www/candlebook/guides/render-fat.html', // Candlebook
+    'www/candlebook/guides/wood-ash-potash.html', // Candlebook
+    'www/candlebook/guides/how-soap-works.html', // Candlebook
+    'www/candlebook/guides/household-acids.html', // Candlebook
+    'www/candlebook/guides/washing-soda.html', // Candlebook
+    'www/candlebook/guides/bleach.html', // Candlebook
+    'www/candlebook/guides/water-filter.html', // Candlebook
+    'www/candlebook/guides/food-chemistry.html', // Candlebook
+    'www/candlebook/guides/rehydration-drink.html', // Candlebook
+    'www/candlebook/guides/medicine-basics.html', // Candlebook
+    'www/candlebook/guides/plants-that-help.html', // Candlebook
+    'www/candlebook/guides/plants-that-harm.html', // Candlebook
+    'www/candlebook/guides/home-chemistry-notice.html', // Candlebook
+    'www/candlebook/guides/home-chemistry.html', // Candlebook
     'www/candlebook/guides/pets.html', // Candlebook
     'www/candlebook/guides/power-outage.html', // Candlebook
     'www/candlebook/guides/someone-hurt.html', // Candlebook

@@ -16,7 +16,7 @@ const COMMON = [
 // Library files no longer carried (his decision December 6: no-picture WikiMed and Wikivoyage on every tier,
 // for license safety). The drive updater removes these after the replacements are in place.
 // Chemistry (his decision December 23): both chemistry encyclopedias are dropped because 632 images had no
-// matched license.
+// matched license. The Home Chemistry guides (www/guides) replace them and arrive with the guide update.
 export const RETIRED = ['wikipedia_en_medicine_maxi', 'wikivoyage_en_all_maxi',
   'wikipedia_en_chemistry_maxi', 'candlebook_chemistry_en'];
 export const TIERS = {
